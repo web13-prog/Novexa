@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Novexa — créateur de page web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#33351F;
+    --olive:#3E4B2E;
+    --olive-dark:#2B3620;
+    --paper:#F3F1E4;
+    --card:#c2d4c0;
+    --honey:#C98A2B;
+    --honey-dark:#9C6A1E;
+    --brick:#8B4234;
+    --line:rgba(51,53,31,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable;}
+  html.lock{overflow:hidden;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces', serif;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,241,228,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;max-width:1120px;margin:0 auto;
+  }
+  .logo{text-decoration:none;font-family:'Fraunces', serif;font-size:22px;font-weight:600;letter-spacing:0.2px;}
+  .logo span{color:var(--honey-dark);}
+  nav.links{display:flex;gap:36px;font-size:15px;}
+  nav.links a{text-decoration:none;position:relative;}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;
+    background:var(--olive);transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--olive);color:var(--card);
+    padding:10px 20px;border-radius:2px;text-decoration:none;
+    font-size:14px;font-weight:500;
+  }
+  @media(max-width:720px){nav.links{display:none;}}
+
+  /* Hero */
+  .hero{
+    padding:96px 32px 80px;max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .hero h1{
+    font-size:56px;font-weight:500;line-height:1.08;letter-spacing:-0.5px;
+    max-width:11ch;
+  }
+  .hero p.lede{
+    margin-top:24px;font-size:18px;color:var(--ink);max-width:44ch;opacity:0.85;
+  }
+  .hero .actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--honey);color:var(--olive-dark);
+    padding:14px 26px;border-radius:2px;text-decoration:none;
+    font-weight:600;font-size:15px;
+  }
+  .btn-ghost{
+    border:1px solid var(--ink);color:var(--ink);
+    padding:14px 26px;border-radius:2px;text-decoration:none;
+    font-weight:500;font-size:15px;
+  }
+  .hero-art{
+    position:relative;aspect-ratio:1/1;
+  }
+  .hero-art svg{width:100%;height:100%;}
+
+  /* Marquee strip */
+  .strip{
+    background:var(--olive);color:var(--paper);
+    padding:14px 0;overflow:hidden;white-space:nowrap;
+    font-family:'Fraunces', serif;font-size:15px;letter-spacing:0.3px;
+  }
+  .strip-inner{display:inline-flex;gap:48px;animation:scroll 28s linear infinite;}
+  .strip-inner span{opacity:0.9;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.strip-inner{animation:none;}}
+
+  /* Products */
+  .section{padding:100px 32px;max-width:1120px;margin:0 auto;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .kicker{color:var(--honey-dark);font-weight:600;font-size:14px;}
+  .section-head h2{font-size:38px;font-weight:500;margin-top:10px;letter-spacing:-0.3px;}
+  .section-head p{margin-top:14px;color:var(--ink);opacity:0.8;font-size:16px;}
+
+  .products{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .product{grid-column:span 2;
+    background:var(--card);padding:32px 26px;min-height:230px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .2s ease;
+  }
+  .product:hover{background:#fff;}
+  .product .num{font-size:13px;color:var(--honey-dark);font-weight:600;}
+  .product h3{font-size:20px;font-weight:500;margin-top:36px;}
+  .product p{font-size:14px;opacity:0.75;margin-top:8px;}
+  .product:nth-child(n+4){grid-column:span 3;}
+  .product > div:nth-child(2){flex:1;}
+  .product p{white-space:pre-line;}
+  @media(max-width:860px){.products{grid-template-columns:repeat(2,1fr);}.product,.product:nth-child(n+4){grid-column:span 1;}.product:last-child{grid-column:span 2;}}
+  @media(max-width:480px){.products{grid-template-columns:1fr;}.product,.product:nth-child(n+4),.product:last-child{grid-column:auto;}}
+  .buy{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;}
+  .price{font-family:'Fraunces',serif;font-size:26px;font-weight:500;color:var(--olive-dark);}
+  .price small{font-family:'Work Sans',sans-serif;font-size:13px;opacity:.7;}
+  .add{
+    border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;
+    font:500 14px 'Work Sans',sans-serif;padding:10px 16px;border-radius:2px;cursor:pointer;
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .add:hover,.add.in{background:var(--olive);color:var(--paper);border-color:var(--olive);}
+  .add.in:hover{background:var(--honey);color:var(--olive-dark);border-color:var(--honey);}
+  .add:focus-visible{outline:2px solid var(--honey-dark);outline-offset:2px;}
+
+  /* Story */
+  .story{
+    background:var(--olive);color:var(--paper);
+    padding:110px 32px;
+  }
+  .story-inner{
+    max-width:1120px;margin:0 auto;
+    display:grid;grid-template-columns:0.8fr 1.2fr;gap:60px;align-items:start;
+  }
+  .story h2{font-size:34px;font-weight:500;line-height:1.2;}
+  .story .quote{
+    font-family:'Fraunces', serif;font-size:26px;font-weight:400;
+    line-height:1.45;font-style:italic;
+  }
+  .story .quote cite{
+    display:block;margin-top:20px;font-style:normal;font-size:14px;
+    opacity:0.7;letter-spacing:0.2px;
+  }
+  @media(max-width:800px){.story-inner{grid-template-columns:1fr;}}
+
+  /* Hours / contact */
+  .info{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .info > div{background:var(--card);padding:44px 40px;}
+  .info h3{font-size:15px;font-weight:600;color:var(--honey-dark);margin-bottom:20px;}
+  .info .row{
+    display:flex;justify-content:space-between;padding:9px 0;
+    border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .info .row:last-child{border-bottom:none;}
+  .info address{font-style:normal;font-size:16px;line-height:1.7;}
+  .info .addr-line{margin-top:6px;opacity:0.8;}
+  @media(max-width:700px){.info{grid-template-columns:1fr;}}
+
+  /* Rendez-vous */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);}
+  .b-col{background:var(--card);padding:36px 32px;}
+  .b-col label{display:block;font-size:14px;font-weight:600;color:var(--honey-dark);margin:16px 0 6px;}
+  .b-col label:first-child{margin-top:0;}
+  .b-col input,.b-col textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);border-radius:2px;}
+  .b-col input:focus-visible,.b-col textarea:focus-visible,.slot:focus-visible{outline:2px solid var(--honey-dark);outline-offset:2px;}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:8px;font-size:14px;}
+  .slot{padding:9px 0;border:1px solid var(--ink);background:transparent;font:inherit;font-size:14px;cursor:pointer;border-radius:2px;color:var(--ink);}
+  .slot:hover{background:#fff;}
+  .slot.on{background:var(--olive);color:var(--paper);border-color:var(--olive);}
+  .slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed;}
+  .b-submit{margin-top:20px;border:0;cursor:pointer;font-family:inherit;}
+  .b-msg{margin-top:14px;font-size:14px;}
+  .b-msg.ok{color:var(--olive);font-weight:600;}
+  .b-msg.err{color:var(--brick);font-weight:600;}
+  @media(max-width:800px){.booking{grid-template-columns:1fr;}}
+
+
+
+  /* Icônes de navigation (téléphone) */
+  nav.icons{display:none;gap:2px;}
+  nav.icons a{
+    width:38px;height:38px;display:grid;place-items:center;border-radius:2px;
+    color:var(--ink);transition:background .25s ease,color .25s ease;
+  }
+  nav.icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  nav.icons a:hover,nav.icons a:active{background:var(--olive);color:var(--paper);}
+  nav.icons a:focus-visible{outline:2px solid var(--honey-dark);outline-offset:2px;}
+  section[id]{scroll-margin-top:76px;}
+  @media(max-width:720px){
+    nav.icons{display:flex;}
+    .nav-cta{display:none;}
+  }
+  @media(max-width:400px){
+    .logo{font-size:20px;}
+    nav.icons a{width:34px;height:34px;}
+    nav.icons svg{width:20px;height:20px;}
+  }
+
+
+  /* Panier & commande */
+  html.lock-cart{overflow:hidden;}
+  .cart-fab{
+    position:fixed;right:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:10px;
+    background:var(--olive);color:var(--paper);border:0;border-radius:2px;padding:14px 18px;
+    font:500 14px 'Work Sans',sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(43,54,32,.28);
+    transform:translateY(90px);opacity:0;visibility:hidden;
+    transition:transform .45s ease,opacity .3s ease,background .25s ease,visibility 0s linear .45s;
+  }
+  .cart-fab.show{transform:none;opacity:1;visibility:visible;transition:transform .45s ease,opacity .3s ease,background .25s ease,visibility 0s;}
+  .cart-fab:hover{background:var(--honey);color:var(--olive-dark);}
+  .cart-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .cart-fab .count{background:var(--honey);color:var(--olive-dark);border-radius:2px;padding:0 8px;font-weight:600;transition:background .25s ease;}
+  .cart-fab:hover .count{background:var(--olive-dark);color:var(--paper);}
+  .cart-fab.bump{animation:pop .45s ease;}
+  @keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.12);}100%{transform:scale(1);}}
+  html.lock-cart .cart-fab,body:has(.explore.open) .cart-fab{opacity:0;visibility:hidden;pointer-events:none;}
+  .cart-fab:focus-visible,.cart-x:focus-visible,.cbtn:focus-visible,.clink:focus-visible,.cl button:focus-visible,.cf input:focus-visible,.cf textarea:focus-visible{outline:2px solid var(--honey-dark);outline-offset:2px;}
+
+  .cart-back{
+    position:fixed;inset:0;z-index:55;background:rgba(43,54,32,.55);opacity:0;visibility:hidden;
+    transition:opacity .4s ease,visibility 0s linear .4s;
+  }
+  .cart-back.open{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s;}
+  .cart{
+    position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(460px,100%);background:var(--paper);
+    display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;
+    transition:transform .5s ease,visibility 0s linear .5s;
+  }
+  .cart.open{transform:none;visibility:visible;transition:transform .5s ease,visibility 0s;}
+  .cart-head{background:var(--olive);color:var(--paper);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;}
+  .cart-head h2{font-size:24px;font-weight:500;}
+  .cart-x{background:none;border:0;color:var(--paper);font-size:30px;line-height:1;cursor:pointer;width:40px;height:40px;transition:color .25s ease;}
+  .cart-x:hover{color:var(--honey);}
+  .cart-body{flex:1;overflow-y:auto;padding:24px;overscroll-behavior:contain;}
+  .cstep:not([hidden]){animation:rise .45s ease both;}
+  .cl{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .cl-main{flex:1;}
+  .cl-main strong{font-family:'Fraunces',serif;font-weight:500;font-size:18px;}
+  .cl-price{font-weight:600;white-space:nowrap;}
+  .cl-x{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);opacity:.55;width:32px;height:32px;transition:opacity .25s ease,color .25s ease;}
+  .cl-x:hover{opacity:1;color:var(--brick);}
+  .stepper{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;}
+  .stepper button{width:28px;height:28px;border:1px solid var(--ink);background:transparent;border-radius:2px;cursor:pointer;font-size:16px;line-height:1;color:var(--ink);transition:background .25s ease,color .25s ease;}
+  .stepper button:hover{background:var(--olive);color:var(--paper);border-color:var(--olive);}
+  .cart-empty{padding:30px 0;opacity:.7;}
+  .cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;}
+  .cart-total strong{font-family:'Fraunces',serif;font-size:32px;font-weight:500;}
+  .cart-note{margin-top:10px;font-size:13px;opacity:.7;}
+  .cbtn{display:block;width:100%;margin-top:22px;border:0;cursor:pointer;font-family:inherit;text-align:center;transition:background .25s ease;}
+  .cbtn:hover{background:var(--olive);color:var(--paper);}
+  .cbtn:disabled{opacity:.4;cursor:not-allowed;}
+  .clink{background:none;border:0;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;color:var(--ink);margin-top:16px;}
+  .cf label{display:block;font-size:14px;font-weight:600;color:var(--honey-dark);margin:16px 0 6px;}
+  .cf label:first-child{margin-top:0;}
+  .cf input,.cf textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--ink);border-radius:2px;}
+  .ok-id{font-family:'Fraunces',serif;font-size:30px;font-weight:500;letter-spacing:.5px;word-break:break-all;}
+  .ok-k{font-size:13px;font-weight:600;color:var(--honey-dark);margin-top:18px;}
+  .qr-box{display:inline-block;background:var(--paper);padding:12px;border:1px solid var(--line);margin-top:10px;}
+  .qr-box img,.qr-box canvas{display:block;}
+  .pay{background:var(--card);padding:20px;margin-top:16px;border-radius:2px;}
+  .pay h4{font-size:15px;font-weight:600;color:var(--honey-dark);margin-bottom:8px;}
+  .pay dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .pay dl div:last-child{border-bottom:0;}
+  .pay dd{font-weight:600;word-break:break-all;text-align:right;}
+  .pay a.btn-primary{display:block;text-align:center;}
+  @media (prefers-reduced-motion: reduce){.cart,.cart.open,.cart-back,.cart-fab{transition-duration:.01ms;transition-delay:0s;}.cstep:not([hidden]),.cart-fab.bump{animation:none;}}
+
+  /* Consentement + liens légaux */
+  .cf .consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;}
+  .cf .consent input[type="checkbox"]{width:18px;height:18px;padding:0;margin:3px 0 0;flex:none;accent-color:var(--olive);}
+  .cf .consent label{margin:0;font-size:14px;font-weight:400;color:var(--ink);}
+  .cf .consent a,.legal-note a{text-decoration:underline;text-underline-offset:3px;}
+  .legal-note{font-size:13px;opacity:.75;margin-top:12px;}
+  footer a{color:inherit;text-decoration:underline;text-underline-offset:3px;transition:opacity .2s ease;}
+  footer a:hover{opacity:.7;}
+
+  /* Bandeau de retour de paiement */
+  .pay-banner{
+    position:fixed;left:50%;top:96px;z-index:80;width:min(520px,calc(100% - 32px));
+    background:var(--olive);color:var(--paper);border-left:4px solid var(--honey);border-radius:2px;
+    padding:18px 52px 18px 20px;font-size:15px;box-shadow:0 10px 30px rgba(43,54,32,.25);
+    opacity:0;transform:translate(-50%,-14px);pointer-events:none;
+    transition:opacity .35s ease,transform .35s ease;
+  }
+  .pay-banner.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+  .pay-banner strong{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:19px;margin-bottom:2px;}
+  .pay-banner button{position:absolute;top:8px;right:8px;width:36px;height:36px;background:none;border:0;color:var(--paper);font-size:24px;line-height:1;cursor:pointer;transition:color .25s ease;}
+  .pay-banner button:hover{color:var(--honey);}
+  @media (prefers-reduced-motion: reduce){.pay-banner{transition-duration:.01ms;}}
+
+  /* Bouton menu + panneau « Découvrir » */
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .menu-btn{
+    width:44px;height:44px;border:0;border-radius:2px;cursor:pointer;
+    background:var(--olive);display:grid;place-content:center;gap:5px;
+    transition:background .25s ease;
+  }
+  .menu-btn span{
+    display:block;width:20px;height:2px;background:var(--paper);
+    transition:transform .35s ease,opacity .25s ease,background .25s ease;
+  }
+  .menu-btn:hover{background:var(--honey);}
+  .menu-btn:hover span{background:var(--olive-dark);}
+  .menu-btn:focus-visible,.tab:focus-visible,.faq-q:focus-visible{outline:2px solid var(--honey-dark);outline-offset:3px;}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  @media(max-width:480px){.nav{padding:16px 20px;}.nav-right{gap:10px;}}
+
+  .explore{
+    position:fixed;inset:0;z-index:40;background:var(--olive);color:var(--paper);
+    overflow-y:auto;overscroll-behavior:contain;visibility:hidden;
+    clip-path:circle(0 at var(--ox,100%) var(--oy,0));
+    transition:clip-path .7s ease,visibility 0s linear .7s;
+  }
+  .explore.open{
+    visibility:visible;clip-path:circle(150% at var(--ox,100%) var(--oy,0));
+    transition:clip-path .7s ease,visibility 0s;
+  }
+  .explore-inner{max-width:1120px;margin:0 auto;padding:calc(var(--hh,85px) + 48px) 32px 72px;}
+  .explore .kicker{color:var(--honey);font-weight:600;font-size:14px;margin-bottom:18px;}
+
+  .tabs{
+    position:relative;display:flex;gap:44px;
+    border-bottom:1px solid rgba(243,241,228,.2);overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    background:none;border:0;color:var(--paper);cursor:pointer;white-space:nowrap;
+    font-family:'Fraunces',serif;font-size:30px;font-weight:500;letter-spacing:-0.3px;
+    padding:0 0 16px;opacity:.5;transition:opacity .25s ease;
+  }
+  .tab .tn{font-family:'Work Sans',sans-serif;font-size:13px;font-weight:600;color:var(--honey);margin-right:10px;vertical-align:top;position:relative;top:4px;}
+  .tab:hover,.tab[aria-selected="true"]{opacity:1;}
+  .tab-bar{
+    position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--honey);
+    transition:transform .45s ease,width .45s ease;
+  }
+
+  .panels{display:grid;margin-top:48px;}
+  .panel{
+    grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(40px);
+    transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s;
+  }
+  .panel.before{transform:translateX(-40px);}
+  .panel.active{
+    opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .5s ease .12s,transform .5s ease .12s,visibility 0s;
+  }
+  .explore.open .panel.active .item{
+    animation:rise .6s ease both;animation-delay:calc(var(--i,0) * 80ms + 250ms);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+  .grid3{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    background:rgba(243,241,228,.14);border:1px solid rgba(243,241,228,.14);
+  }
+  .card-light{background:var(--card);color:var(--ink);transition:background .2s ease;}
+  .card-light:hover{background:#fff;}
+
+  .soon{grid-column:1/-1;display:grid;place-items:center;min-height:240px;padding:40px 20px;background:var(--card);color:var(--ink);}
+  .soon p{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,44px);font-weight:500;opacity:.55;letter-spacing:.01em;}
+  .work{display:flex;flex-direction:column;}
+  .work-visual{
+    height:130px;display:grid;place-items:center;overflow:hidden;
+    font-family:'Fraunces',serif;font-size:58px;font-weight:500;color:var(--paper);
+  }
+  .work-visual b{font-weight:500;transition:transform .4s ease;}
+  .work:hover .work-visual b{transform:scale(1.14);}
+  .work-body{padding:26px;}
+  .work .tag{font-size:13px;font-weight:600;color:var(--honey-dark);}
+  .work h3{font-size:21px;font-weight:500;margin-top:8px;}
+  .work p{font-size:14px;opacity:.78;margin-top:8px;}
+
+  .review{padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;}
+  .stars{color:var(--honey-dark);letter-spacing:3px;font-size:15px;}
+  .review blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.45;margin-top:18px;}
+  .review .who{margin-top:24px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .review .who span{opacity:.75;}
+  .eng-t{font-family:'Fraunces',serif;font-weight:500;font-size:24px;line-height:1.25;margin-top:16px;}
+  .eng-p{font-size:15px;opacity:.78;margin-top:24px;line-height:1.55;}
+  .badge{font-size:11px;font-weight:600;color:var(--brick);border:1px solid var(--brick);padding:2px 8px;border-radius:2px;letter-spacing:.3px;}
+
+  .faq{max-width:820px;}
+  .faq-item{border-bottom:1px solid rgba(243,241,228,.18);}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;
+    background:none;border:0;color:var(--paper);cursor:pointer;text-align:left;
+    font-family:'Fraunces',serif;font-size:21px;font-weight:500;padding:24px 0;
+  }
+  .faq-q .plus{position:relative;width:14px;height:14px;flex:none;}
+  .faq-q .plus::before,.faq-q .plus::after{
+    content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--honey);
+    transition:transform .35s ease;
+  }
+  .faq-q .plus::after{transform:rotate(90deg);}
+  .faq-item.open .plus::after{transform:rotate(0);}
+  .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease;}
+  .faq-a > div{overflow:hidden;}
+  .faq-a p{padding:0 40px 26px 0;opacity:0;transition:opacity .35s ease;max-width:62ch;}
+  .faq-item.open .faq-a{grid-template-rows:1fr;}
+  .faq-item.open .faq-a p{opacity:.85;transition-delay:.12s;}
+
+  .ex-cta{
+    margin-top:56px;padding-top:32px;border-top:1px solid rgba(243,241,228,.2);
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .ex-cta p{font-family:'Fraunces',serif;font-size:24px;}
+
+  @media(max-width:860px){.grid3{grid-template-columns:1fr;}.tab{font-size:24px;}.tabs{gap:28px;}.explore-inner{padding-left:20px;padding-right:20px;}}
+  @media (prefers-reduced-motion: reduce){
+    .explore,.explore.open,.panel,.panel.active,.faq-a,.tab-bar{transition-duration:.01ms;transition-delay:0s;}
+    .explore.open .panel.active .item{animation:none;}
+  }
+
+  footer{
+    padding:50px 32px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    max-width:1120px;margin:0 auto;font-size:14px;opacity:0.75;
+    flex-wrap:wrap;gap:16px;
+  }
+
+  /* Ouverture */
+  #nxintro{display:none}
+  .anim #nxintro{display:block;position:fixed;inset:0;z-index:9999;cursor:pointer}
+  html.intro-lock{overflow:hidden}
+  #nxintro .cur{position:absolute;top:0;bottom:0;width:50.3%;background:radial-gradient(700px 500px at 50% 50%,#3E4B2E,#222B18);transition:transform 1.25s cubic-bezier(.77,0,.18,1)}
+  #nxintro .cur.l{left:0;box-shadow:inset -1px 0 0 rgba(201,138,43,.35)}
+  #nxintro .cur.r{right:0}
+  #nxintro.open .cur.l{transform:translateX(-101%)}
+  #nxintro.open .cur.r{transform:translateX(101%)}
+  #nxintro .mid{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .45s,transform .9s cubic-bezier(.77,0,.18,1)}
+  #nxintro.open .mid{opacity:0;transform:scale(1.06)}
+  #nxintro .fr{position:absolute;width:min(86vw,500px);height:auto}
+  #nxintro .fr rect{fill:none;stroke:#C98A2B;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:nx-draw 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+  #nxintro .fr rect+rect{stroke-width:.6;animation-delay:.55s}
+  #nxintro .nm{position:relative;text-align:center;color:#F3F1E4;font-family:'Fraunces',Georgia,serif;padding:0 20px}
+  #nxintro .nm b{display:block;font-size:clamp(46px,11vw,84px);font-weight:500;line-height:1.05;letter-spacing:-.5px;white-space:nowrap}
+  #nxintro .nm b span{display:inline-block;opacity:0;transform:translateY(16px);animation:nx-in .8s cubic-bezier(.2,.8,.2,1) calc(.6s + var(--i)*.07s) forwards}
+  #nxintro .nm em{display:block;font-style:italic;font-weight:400;font-size:clamp(16px,3vw,21px);margin-top:8px;color:#C98A2B;opacity:0;animation:nx-in 1s ease 1.5s forwards}
+  @keyframes nx-draw{to{stroke-dashoffset:0}}
+  @keyframes nx-in{to{opacity:1;transform:none}}
+  .iw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+  .iw>span{display:inline-block}
+  .anim:not(.go) :is(header,.iw>span,.hero p.lede,.hero .actions a,.hero-art){opacity:0}
+  .anim.go header{animation:nx-down 1s cubic-bezier(.2,.8,.2,1) .6s backwards}
+  .anim.go .iw>span{animation:nx-up 1.2s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--d)*.1s) backwards}
+  .anim.go .hero p.lede{animation:nx-rise 1s cubic-bezier(.2,.8,.2,1) 1.05s backwards}
+  .anim.go .hero .actions a{animation:nx-rise 1s cubic-bezier(.2,.8,.2,1) 1.2s backwards}
+  .anim.go .hero .actions a+a{animation-delay:1.35s}
+  .anim.go .hero-art{animation:nx-land 1.5s cubic-bezier(.2,.8,.2,1) .5s backwards}
+  @keyframes nx-up{from{transform:translateY(110%)}}
+  @keyframes nx-rise{from{opacity:0;transform:translateY(22px)}}
+  @keyframes nx-down{from{opacity:0;transform:translateY(-100%)}}
+  @keyframes nx-land{from{opacity:0;transform:translateY(80px) rotate(-8deg) scale(.9)}}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('anim','intro-lock');setTimeout(function(){document.documentElement.classList.add('go');document.documentElement.classList.remove('intro-lock');var i=document.getElementById('nxintro');if(i)i.remove()},7000)}
+</script>
+</head>
+<body id="accueil">
+<div id="nxintro" aria-hidden="true"><div class="cur l"></div><div class="cur r"></div><div class="mid"><svg class="fr" viewBox="0 0 340 150"><rect x="4" y="4" width="332" height="142" pathLength="1"/><rect x="12" y="12" width="316" height="126" pathLength="1"/></svg><div class="nm"><b id="nxname">Novexa</b><em>Créateur de page web</em></div></div></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#accueil" aria-label="Novexa, retour en haut de la page">Novexa<span></span></a>
+    <nav class="links">
+      <a href="#produits">Produits et tarifs </a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#rdv">Rendez-vous</a>
+      <a href="#infos">Horaires</a>
+    </nav>
+    <nav class="icons" aria-label="Navigation rapide">
+      <a href="#produits" aria-label="Produits et tarifs" title="Produits et tarifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></a>
+      <a href="#histoire" aria-label="Notre histoire" title="Notre histoire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 0 2 2h13v-4"/></svg></a>
+      <a href="#rdv" aria-label="Rendez-vous" title="Rendez-vous"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+      <a href="#infos" aria-label="Horaires et contact" title="Horaires et contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="#infos">Nous trouver</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="explore" aria-label="Ouvrir le menu : réalisations, engagements, FAQ">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="explore" id="explore" role="dialog" aria-label="Découvrir Novexa">
+  <div class="explore-inner">
+    <div class="kicker">Découvrir Novexa</div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true"><span class="tn">01</span>Réalisations</button>
+      <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><span class="tn">02</span>Engagements</button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tn">03</span>FAQ</button>
+      <span class="tab-bar"></span>
+    </div>
+    <div class="panels">
+      <div class="panel active" role="tabpanel" id="panel-0" aria-labelledby="tab-0"><div class="grid3" id="ex-works"></div></div>
+      <div class="panel after" role="tabpanel" id="panel-1" aria-labelledby="tab-1"><div class="grid3" id="ex-reviews"></div></div>
+      <div class="panel after" role="tabpanel" id="panel-2" aria-labelledby="tab-2"><div class="faq" id="ex-faq"></div></div>
+    </div>
+    <div class="ex-cta">
+      <p>Un projet en tête ?</p>
+      <a class="btn-primary" href="#rdv" id="ex-cta">Demander un appel</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div>
+    <h1><span class="iw"><span style="--d:0">Le</span></span> <span class="iw"><span style="--d:1">web</span></span> <span class="iw"><span style="--d:2">au</span></span> <span class="iw"><span style="--d:3">service</span></span> <span class="iw"><span style="--d:4">de</span></span> <span class="iw"><span style="--d:5">votre</span></span> <span class="iw"><span style="--d:6">business</span></span></h1>
+    <p class="lede">Une micro entreprise influente créant des pages modernes pensées pour mettre votre activité en valeur et auguementer sa visibiliter.</p>
+    <div class="actions">
+      <a class="btn-primary" href="#produits">Voir les produits</a>
+      <a class="btn-ghost" href="#infos">Adresse &amp; horaires</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" fill="#C98A2B" opacity="0.18"/>
+      <path d="M200 40 C300 40 360 120 360 200 C360 290 280 360 190 360 C100 360 50 290 60 200 C68 130 110 40 200 40 Z" fill="#3E4B2E" opacity="0.9"/>
+      <circle cx="150" cy="170" r="26" fill="#C98A2B"/>
+      <circle cx="235" cy="150" r="14" fill="#F3F1E4"/>
+      <circle cx="230" cy="245" r="20" fill="#8B4234"/>
+      <path d="M120 250 Q200 300 280 240" stroke="#F3F1E4" stroke-width="3" fill="none" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span></span><span>site web professionnel</span><span>site vitrine</span><span>moderne</span><span>fiabilité</span><span>boutique en ligne</span><span>visibiliter</span><span>délais rapide</span><span>desig web</span><span>référencement</span>
+  </div>
+</div>
+
+<section class="section" id="produits">
+  <div class="section-head">
+    <div class="kicker">Notre catalogue</div>
+    <h2>Nos prestations:</h2>
+    <p>Le but initial de ces prestations sont de vous aporter de la qualité, de la simpliciter, ainsi que favoriser la croissance et la visibilité de votre entreprise :)</p>
+  </div>
+  <div class="products">
+    <div class="product">
+      <div class="num">01</div>
+      <div>
+        <h3>Site vitrine simpliste</h3>
+        <p>L’essentiel pour être visible sur Internet.
+Présentez votre activité, vos services, vos horaires et vos coordonnées avec un site moderne, simple et adapté aux téléphones.
+
+Idéal pour : restaurants, artisans, coiffeurs, commerces.</p>
+      </div>
+      <div class="buy"><span class="price">790 €</span><button class="add" type="button" data-add="site_simple">Ajouter au panier</button></div>
+    </div>
+    <div class="product">
+      <div class="num">02</div>
+      <div>
+        <h3>Site vitrine professionnel</h3>
+        <p>Un site plus complet pour développer votre activité.
+Profitez de plusieurs pages pour présenter votre entreprise en détail, mettre en avant vos services, vos réalisations, vos avis clients et faciliter la prise de contact.</p>
+      </div>
+      <div class="buy"><span class="price">1 100 €</span><button class="add" type="button" data-add="site_pro">Ajouter au panier</button></div>
+    </div>
+    <div class="product">
+      <div class="num">03</div>
+      <div>
+        <h3>Site premium sur mesure</h3>
+        <p>Le site pensé entièrement pour votre entreprise.
+Design personnalisé, animations soignées, plusieurs pages et un système de réservation ou de commande adapté à votre activité.</p>
+      </div>
+      <div class="buy"><span class="price">1 500 €</span><button class="add" type="button" data-add="site_premium">Ajouter au panier</button></div>
+    </div>
+    <div class="product">
+      <div class="num">04</div>
+      <div>
+        <h3>Options suplémentaires</h3>
+        <p> - </p>
+      </div>
+      <div class="buy"><span class="price">Sur devis</span><a class="add" href="#rdv">Demander un appel</a></div>
+    </div>
+    <div class="product">
+      <div class="num">05</div>
+      <div>
+        <h3>Maintenance mensuelle</h3>
+        <p>Gardez votre site à jour et fonctionnel.
+Modification de textes et photos, mise à jour des informations, petites corrections, vérification du site.</p>
+      </div>
+      <div class="buy"><span class="price">30 € <small>/ mois</small></span><button class="add" type="button" data-add="maintenance">Ajouter au panier</button></div>
+    </div>
+  </div>
+  <p class="legal-note" style="margin-top:18px">Tous les prix sont indiqués en euros TTC.</p>
+</section>
+
+<section class="story" id="histoire">
+  <div class="story-inner">
+    <h2>Notre histoire</h2>
+    <div class="quote">
+      « Mon histoire
+
+Je suis un jeune passionné par l’informatique et la création de sites web.
+
+J’ai décidé d’utiliser ma passion et mes compétences pour aider les commerces et entreprises de ma ville (Velaux) à se développer sur Internet.
+
+Mon objectif est simple : proposer des sites de qualité, modernes et accessibles à des prix raisonnables.
+
+Je veux avancer avec les entreprises locales et participer, à mon échelle, à faire évoluer ma ville. »
+      <cite>— Le fondateur, 2027</cite>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rdv">
+  <div class="section-head">
+    <div class="kicker">Rendez-vous</div>
+    <h2>Demander un appel</h2>
+    <p>Choisissez un créneau : je vous rappelle pour parler de votre projet. Votre rendez-vous est confirmé par e-mail après validation.</p>
+  </div>
+  <div class="booking">
+    <div class="b-col">
+      <label for="b-date">Date</label>
+      <input type="date" id="b-date">
+      <label>Créneaux disponibles (30 min)</label>
+      <div class="slots" id="b-slots">Choisissez d’abord une date.</div>
+    </div>
+    <form class="b-col" id="b-form" novalidate>
+      <label for="b-name">Nom et prénom</label>
+      <input id="b-name" autocomplete="name" required>
+      <label for="b-email">E-mail</label>
+      <input id="b-email" type="email" autocomplete="email" required>
+      <label for="b-phone">Téléphone</label>
+      <input id="b-phone" type="tel" autocomplete="tel" required>
+      <label for="b-msg">Votre projet (facultatif)</label>
+      <textarea id="b-msg" rows="3"></textarea>
+      <input id="b-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+      <button class="btn-primary b-submit" type="submit">Envoyer ma demande</button>
+      <p class="legal-note">Ces informations servent uniquement à vous rappeler. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      <p class="b-msg" id="b-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="infos">
+  <div class="section-head">
+    <div class="kicker">Pratique</div>
+    <h2>Nous trouver</h2>
+  </div>
+  <div class="info">
+    <div>
+      <h3>Horaires</h3>
+      <div class="row"><span>Lundi</span><span>8h – 16h30</span></div>
+      <div class="row"><span>Mardi — Vendredi</span><span>9h30 – 19h30</span></div>
+      <div class="row"><span>Samedi</span><span>9h – 19h</span></div>
+      <div class="row"><span>Dimanche</span><span>9h – 13h</span></div>
+    </div>
+    <div>
+      <h3>Informations</h3>
+      <address>
+        <div class="addr-line">13340 Velaux</div>
+        <div class="addr-line">0769966294</div>
+        <div class="addr-line">Novexa@gmail.com</div>
+      </address>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Novexa — création de site web, Velaux</div>
+  <div><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">CGV</a> · <a href="retractation.html">Rétractation</a> · © 2026</div>
+</footer>
+
+
+<div class="pay-banner" id="pay-banner" role="status" aria-live="polite"><div id="pay-banner-txt"></div><button type="button" id="pay-banner-x" aria-label="Fermer">×</button></div>
+
+<button class="cart-fab" id="cart-fab" type="button" aria-label="Ouvrir le panier">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+  <span>Panier</span><span class="count" id="cart-count">0</span>
+</button>
+<div class="cart-back" id="cart-back"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">Panier</h2><button class="cart-x" id="cart-x" type="button" aria-label="Fermer le panier">×</button></div>
+  <div class="cart-body">
+    <section class="cstep" id="cs-1">
+      <div id="cart-lines"></div>
+      <div class="cart-total"><span>Total TTC</span><strong id="cart-total">0 €</strong></div>
+      <p class="cart-note">La maintenance se règle au mois : seuls les mois choisis sont facturés à la commande.</p>
+      <button class="btn-primary cbtn" id="cart-next" type="button">Continuer</button>
+    </section>
+    <form class="cstep cf" id="cs-2" novalidate hidden>
+      <label for="c-name">Nom et prénom</label>
+      <input id="c-name" autocomplete="name" required>
+      <label for="c-email">E-mail</label>
+      <input id="c-email" type="email" autocomplete="email" required>
+      <label for="c-phone">Téléphone</label>
+      <input id="c-phone" type="tel" autocomplete="tel" required>
+      <label for="c-company">Entreprise (facultatif)</label>
+      <input id="c-company" autocomplete="organization">
+      <label for="c-msg">Votre projet (facultatif)</label>
+      <textarea id="c-msg" rows="3"></textarea>
+      <div class="consent"><input type="checkbox" id="c-cgv" required><label for="c-cgv">J’ai lu et j’accepte les <a href="cgv.html" target="_blank" rel="noopener noreferrer">conditions générales de vente</a> et la <a href="confidentialite.html" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</label></div>
+      <input id="c-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+      <div class="cart-total"><span>Total à payer (TTC)</span><strong id="c-total">0 €</strong></div>
+      <p class="legal-note" style="margin:0 0 10px">Vous disposez d’un droit de rétractation de 14 jours, sauf exceptions (voir les <a href="cgv.html" target="_blank" rel="noopener noreferrer">CGV</a>).</p>
+      <button class="btn-primary cbtn" type="submit">Commander avec obligation de paiement</button>
+      <button class="clink" id="c-back" type="button">← Retour au panier</button>
+      <p class="b-msg" id="c-status" role="status"></p>
+    </form>
+    <section class="cstep" id="cs-3" hidden>
+      <div class="ok-k">Numéro de commande</div>
+      <div class="ok-id" id="ok-id"></div>
+      <button class="clink" id="ok-copy" type="button" style="margin-top:6px">Copier le numéro</button>
+      <div class="ok-k">QR code de votre commande</div>
+      <div class="qr-box" id="ok-qr"></div>
+      <div><a class="clink" id="ok-dl" href="#" hidden>Enregistrer le QR code</a></div>
+      <p class="cart-note">Gardez ce numéro et ce QR code : Novexa les utilise pour valider votre paiement.</p>
+      <div class="ok-k">Montant à payer</div>
+      <div class="ok-id" id="ok-total"></div>
+      <div id="ok-pay"></div>
+      <p class="cart-note" id="ok-info"></p>
+      <button class="btn-primary cbtn" id="ok-end" type="button">Terminer</button>
+    </section>
+  </div>
+</aside>
+
+<script>
+/* ===== Panier & commande =====
+   ORDER_ENDPOINT : coller l’URL du script Google des commandes (voir le guide).
+   Vide = mode démonstration : rien n’est enregistré ni envoyé. */
+(function(){
+  const ORDER_ENDPOINT = "";
+  const CATALOG = {
+    site_simple:{nom:"Site vitrine simpliste",prix:790,max:1},
+    site_pro:{nom:"Site vitrine professionnel",prix:1100,max:1},
+    site_premium:{nom:"Site premium sur mesure",prix:1500,max:1},
+    maintenance:{nom:"Maintenance mensuelle",prix:30,max:12,unite:"mois"}
+  };
+  const DEMO_PAY = { virement:{iban:"FR76 0000 0000 0000 0000 0000 000",bic:"XXXXXXXX",beneficiary:"Novexa (démo)"}, paypal:"" };
+  const KEY = "novexa_cart";
+  const E = id => document.getElementById(id);
+  const esc = t => String(t==null?"":t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const eur = n => Number(n).toLocaleString("fr-FR") + " €";
+  const TITLES = ["Panier","Vos informations","Commande envoyée"];
+  let cart = load(), step = 1, lastFocus = null;
+
+  function load(){
+    try{
+      const r = JSON.parse(localStorage.getItem(KEY) || "{}"), c = {};
+      for(const k in r){ const q = parseInt(r[k],10); if(CATALOG[k] && q>=1 && q<=CATALOG[k].max) c[k] = q; }
+      return c;
+    }catch(e){ return {}; }
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cart)); }catch(e){} }
+  const ids = () => Object.keys(cart);
+  const total = () => ids().reduce((s,k)=> s + CATALOG[k].prix * cart[k], 0);
+
+  function render(){
+    const list = ids();
+    E("cart-count").textContent = list.length;
+    E("cart-fab").classList.toggle("show", list.length > 0);
+    E("cart-total").textContent = eur(total());
+    E("c-total").textContent = eur(total());
+    E("cart-next").disabled = !list.length;
+    E("cart-lines").innerHTML = list.length ? list.map(k=>{
+      const c = CATALOG[k], q = cart[k];
+      return `<div class="cl" data-id="${k}"><div class="cl-main"><strong>${c.nom}</strong>` +
+        (c.max>1 ? `<div class="stepper"><button type="button" data-dec aria-label="Un mois de moins">−</button><span>${q} ${c.unite}</span><button type="button" data-inc aria-label="Un mois de plus">+</button></div>` : "") +
+        `</div><div class="cl-price">${eur(c.prix*q)}</div><button class="cl-x" type="button" data-rm aria-label="Retirer ${c.nom}">×</button></div>`;
+    }).join("") : `<p class="cart-empty">Votre panier est vide. Ajoutez une offre pour commencer.</p>`;
+    document.querySelectorAll("[data-add]").forEach(b=>{
+      const inCart = !!cart[b.dataset.add];
+      b.classList.toggle("in", inCart);
+      b.textContent = inCart ? "Dans le panier ✓" : "Ajouter au panier";
+    });
+  }
+
+  function go(n){
+    step = n;
+    ["cs-1","cs-2","cs-3"].forEach((id,i)=>{ E(id).hidden = (i+1) !== n; });
+    E("cart-title").textContent = TITLES[n-1];
+    E("cart").querySelector(".cart-body").scrollTop = 0;
+  }
+  function open(){
+    lastFocus = document.activeElement;
+    E("cart").classList.add("open"); E("cart-back").classList.add("open");
+    document.documentElement.classList.add("lock-cart");
+    setTimeout(()=>E("cart-x").focus({preventScroll:true}), 350);
+  }
+  function close(){
+    E("cart").classList.remove("open"); E("cart-back").classList.remove("open");
+    document.documentElement.classList.remove("lock-cart");
+    if(step === 3) setTimeout(()=>go(1), 500);
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  function bump(){ const f = E("cart-fab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); }
+
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click", ()=>{
+    const k = b.dataset.add; if(!CATALOG[k]) return;
+    if(cart[k]){ go(1); open(); return; }
+    cart[k] = 1; save(); render(); bump();
+  }));
+  E("cart-fab").addEventListener("click", ()=>{ go(1); open(); });
+  E("cart-x").addEventListener("click", close);
+  E("cart-back").addEventListener("click", close);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && E("cart").classList.contains("open")) close(); });
+
+  E("cart-lines").addEventListener("click", e=>{
+    const row = e.target.closest(".cl"); if(!row) return;
+    const k = row.dataset.id;
+    if(e.target.closest("[data-rm]")){ delete cart[k]; }
+    else if(e.target.closest("[data-inc]")){ cart[k] = Math.min(CATALOG[k].max, cart[k]+1); }
+    else if(e.target.closest("[data-dec]")){ cart[k] = Math.max(1, cart[k]-1); }
+    else return;
+    save(); render();
+  });
+  E("cart-next").addEventListener("click", ()=>{ if(ids().length) go(2); });
+  E("c-back").addEventListener("click", ()=>go(1));
+  E("ok-end").addEventListener("click", close);
+  E("ok-copy").addEventListener("click", async ()=>{
+    try{ await navigator.clipboard.writeText(E("ok-id").textContent); E("ok-copy").textContent = "Numéro copié ✓"; }catch(e){}
+  });
+
+  const yymmdd = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0"); };
+
+  async function done(res){
+    const id = res.id, tot = res.total, pay = res.pay || {};
+    cart = {}; save(); render();
+    E("cs-2").reset();
+    E("ok-id").textContent = id; E("ok-copy").textContent = "Copier le numéro";
+    E("ok-total").textContent = eur(tot);
+    let h = "";
+    if(pay.card && String(pay.card).indexOf("https://checkout.stripe.com/") === 0){
+      h += `<div class="pay"><h4>Carte bancaire</h4><a class="btn-primary" href="${esc(pay.card)}" rel="noopener noreferrer">Payer ${eur(tot)} par carte</a><p class="cart-note">Paiement sécurisé par Stripe. Votre commande est validée automatiquement après le paiement. Le lien est aussi dans votre e-mail.</p></div>`;
+    }
+    if(pay.virement){
+      const v = pay.virement;
+      h += `<div class="pay"><h4>Virement bancaire</h4><dl><div><dt>IBAN</dt><dd>${esc(v.iban)}</dd></div>` +
+           (v.bic ? `<div><dt>BIC</dt><dd>${esc(v.bic)}</dd></div>` : "") +
+           `<div><dt>Bénéficiaire</dt><dd>${esc(v.beneficiary)}</dd></div><div><dt>Motif</dt><dd>${esc(id)}</dd></div></dl></div>`;
+    }
+    if(pay.paypal && String(pay.paypal).indexOf("https://paypal.me/") === 0){
+      h += `<div class="pay"><h4>PayPal ou carte bancaire</h4><a class="btn-primary" href="${esc(pay.paypal)}" target="_blank" rel="noopener noreferrer">Payer ${eur(tot)}</a><p class="cart-note">Indiquez le numéro ${esc(id)} en message si PayPal le permet.</p></div>`;
+    }
+    E("ok-pay").innerHTML = h || `<p class="cart-note">Novexa vous contacte avec les instructions de paiement.</p>`;
+    E("ok-info").textContent = res.demo
+      ? "Mode démonstration : cette commande n’est pas enregistrée et aucun e-mail n’est envoyé."
+      : "Un e-mail récapitulatif vous a été envoyé (pensez à regarder vos spams). Vous recevrez un second e-mail dès que Novexa aura validé votre paiement.";
+    const box = E("ok-qr"); box.innerHTML = ""; E("ok-dl").hidden = true;
+    go(3);
+    try{
+      const text = ORDER_ENDPOINT ? ORDER_ENDPOINT + "?o=" + encodeURIComponent(id) : "NOVEXA-DEMO " + id;
+      const m = window.NovexaQR(text), n = m.length, sc = 6, mg = 2, px = (n + 2*mg) * sc;
+      const cv = document.createElement("canvas"); cv.width = cv.height = px;
+      const g = cv.getContext("2d"); g.fillStyle = "#F3F1E4"; g.fillRect(0, 0, px, px); g.fillStyle = "#2B3620";
+      for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(m[r][c]) g.fillRect((c+mg)*sc, (r+mg)*sc, sc, sc);
+      const img = new Image(); img.alt = "QR code de la commande " + id; img.width = img.height = 176;
+      img.style.imageRendering = "pixelated"; img.src = cv.toDataURL("image/png");
+      box.appendChild(img);
+      const a = E("ok-dl"); a.href = img.src; a.download = "commande-" + id + ".png"; a.hidden = false;
+    }catch(e){ box.textContent = "QR code indisponible — gardez le numéro de commande."; }
+  }
+
+  E("cs-2").addEventListener("submit", async ev=>{
+    ev.preventDefault();
+    const st = E("c-status"), btn = ev.target.querySelector("button[type=submit]");
+    const fail = t => { st.className = "b-msg err"; st.textContent = t; };
+    const p = { items: ids().map(k=>({id:k, qty:cart[k]})), name:E("c-name").value.trim(), email:E("c-email").value.trim(),
+      phone:E("c-phone").value.trim(), company:E("c-company").value.trim(), message:E("c-msg").value.trim(), website:E("c-site").value };
+    if(!p.items.length) return fail("Votre panier est vide.");
+    if(!p.name || !p.phone) return fail("Indiquez votre nom et votre téléphone.");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return fail("Indiquez une adresse e-mail valide.");
+    if(!E("c-cgv").checked) return fail("Veuillez accepter les conditions de vente et la politique de confidentialité.");
+    p.cgv = true;
+    btn.disabled = true; st.className = "b-msg"; st.textContent = "Envoi de la commande…";
+    try{
+      let res;
+      if(ORDER_ENDPOINT){
+        const r = await fetch(ORDER_ENDPOINT, {method:"POST", body:JSON.stringify(p)});
+        res = await r.json();
+        if(!res.ok) throw new Error(res.error || "Erreur");
+      }else{
+        res = { ok:true, id:"NVX-" + yymmdd() + "-DEMO", total:total(), pay:DEMO_PAY, demo:true };
+      }
+      st.textContent = "";
+      await done(res);
+    }catch(err){
+      fail(err.message && err.message !== "Failed to fetch" ? err.message : "La commande a échoué, réessayez.");
+    }
+    btn.disabled = false;
+  });
+
+  /* Retour de la page de paiement par carte (?paye=... ou ?annule=...) */
+  (function(){
+    const q = new URLSearchParams(location.search), okId = q.get("paye"), noId = q.get("annule");
+    const re = /^NVX-\d{6}-[A-HJ-NP-Z2-9]{4}$/, bn = E("pay-banner"), tx = E("pay-banner-txt");
+    const say = (t, m) => { tx.innerHTML = "<strong>" + esc(t) + "</strong>" + esc(m); bn.classList.add("show"); };
+    E("pay-banner-x").addEventListener("click", ()=>bn.classList.remove("show"));
+    if(!okId && !noId) return;
+    try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+    if(noId && re.test(noId)){ say("Paiement annulé", "Votre commande " + noId + " reste enregistrée : vous pouvez payer plus tard avec le lien reçu par e-mail."); return; }
+    if(!okId || !re.test(okId) || !ORDER_ENDPOINT) return;
+    say("Vérification du paiement…", "Commande " + okId);
+    let tries = 0;
+    const check = async () => {
+      tries++;
+      try{
+        const r = await (await fetch(ORDER_ENDPOINT + "?check=" + encodeURIComponent(okId))).json();
+        if(r.ok && r.status === "Payée"){ say("Paiement reçu ✓", "Commande " + okId + " confirmée. Un e-mail de confirmation vous a été envoyé."); return; }
+      }catch(e){}
+      if(tries < 4) setTimeout(check, 3000);
+      else say("Paiement en cours de vérification", "Commande " + okId + " : vous recevrez un e-mail dès qu’il sera confirmé.");
+    };
+    check();
+  })();
+
+  render();
+})();
+</script>
+
+<script>
+/* Laisser vide = mode démonstration (aucun e-mail envoyé).
+   Coller ici l’URL du script Google (voir le guide) pour activer les vraies réservations. */
+const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbzsF-efxq0ve8vQOloHBblzeOa_a-ngD9CQmk2wmtQFasrbaAQakC58lTp-4bIl0kod/exec";
+
+const $ = id => document.getElementById(id);
+const HOURS = {0:[9,13],1:[8,16.5],2:[9.5,19.5],3:[9.5,19.5],4:[9.5,19.5],5:[9.5,19.5],6:[9,19]};
+const fmt = m => Math.floor(m/60) + "h" + (m%60 ? String(m%60).padStart(2,"0") : "");
+const key = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const demoTaken = {};
+let chosen = null;
+
+const dateInput = $("b-date");
+const now0 = new Date(); const max = new Date(); max.setDate(max.getDate()+60);
+dateInput.min = iso(now0); dateInput.max = iso(max);
+
+function slotsFor(d){
+  const [y,mo,da] = d.split("-").map(Number);
+  const [o,c] = HOURS[new Date(y,mo-1,da).getDay()];
+  const list = [];
+  for(let m=o*60; m+30<=c*60; m+=30) list.push(m);
+  return list;
+}
+
+async function loadTaken(d, list){
+  if(BOOKING_ENDPOINT){
+    try{ const r = await fetch(BOOKING_ENDPOINT+"?date="+d); return (await r.json()).taken || []; }
+    catch(e){ return null; }
+  }
+  let s = 0; for(const ch of d) s += ch.charCodeAt(0);
+  return list.filter((m,i)=>(s+i)%5===0).map(key).concat(demoTaken[d]||[]);
+}
+
+async function render(){
+  chosen = null;
+  const d = dateInput.value, box = $("b-slots");
+  if(!d){ box.textContent = "Choisissez d’abord une date."; return; }
+  const list = slotsFor(d);
+  const taken = await loadTaken(d, list);
+  if(taken === null){ box.textContent = "Impossible de charger les créneaux, réessayez."; return; }
+  const now = new Date(), nowM = now.getHours()*60 + now.getMinutes(), isToday = d === iso(now);
+  box.innerHTML = "";
+  list.forEach(m=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot"; b.textContent = fmt(m);
+    b.disabled = taken.includes(key(m)) || (isToday && m <= nowM);
+    b.onclick = ()=>{ chosen = m; box.querySelectorAll(".slot").forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+    box.appendChild(b);
+  });
+}
+dateInput.addEventListener("change", render);
+
+$("b-form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const st = $("b-status"), btn = e.target.querySelector("button[type=submit]");
+  const fail = t => { st.className = "b-msg err"; st.textContent = t; };
+  const d = dateInput.value;
+  const p = { date:d, time: chosen===null ? "" : key(chosen), name:$("b-name").value.trim(), email:$("b-email").value.trim(), phone:$("b-phone").value.trim(), message:$("b-msg").value.trim(), website:$("b-site").value };
+  if(!d || chosen===null) return fail("Choisissez une date et un créneau.");
+  if(!p.name || !p.phone) return fail("Indiquez votre nom et votre téléphone.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return fail("Indiquez une adresse e-mail valide.");
+  btn.disabled = true; st.className = "b-msg"; st.textContent = "Réservation en cours…";
+  const label = d.split("-").reverse().join("/") + " à " + fmt(chosen);
+  try{
+    if(BOOKING_ENDPOINT){
+      const r = await fetch(BOOKING_ENDPOINT, {method:"POST", body:JSON.stringify(p)});
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || "Erreur");
+      st.textContent = "Demande envoyée pour le " + label + ". Vous recevrez un e-mail de confirmation dès que Novexa aura validé le rendez-vous (pensez à regarder vos spams).";
+    }else{
+      (demoTaken[d] = demoTaken[d] || []).push(p.time);
+      st.textContent = "Demande enregistrée pour le " + label + " (mode démonstration : aucun e-mail n’est envoyé).";
+    }
+    st.className = "b-msg ok"; e.target.reset(); dateInput.value = d; await render();
+  }catch(err){
+    fail(err.message && err.message !== "Failed to fetch" ? err.message : "La réservation a échoué, réessayez.");
+    await render();
+  }
+  btn.disabled = false;
+});
+</script>
+
+<script>
+/* ===== Panneau « Découvrir » : réalisations, engagements, FAQ =====
+   Modifiez simplement les trois listes ci-dessous. */
+(function(){
+  /* Ajoutez ici les vrais sites de vos clients, par exemple :
+     { titre:"Nom du client", type:"Activité", lettre:"N", couleur:"#2B3620", texte:"Courte description." }
+     Tant que la liste est vide, « Prochainement… » s’affiche. */
+  const REALISATIONS = [];
+  const ENGAGEMENTS = [
+    { n:"01", titre:"Des prix affichés", texte:"Trois formules : 790 €, 1 100 € ou 1 500 € selon le site. Des options peuvent s’ajouter selon votre projet." },
+    { n:"02", titre:"Un interlocuteur local", texte:"J’accompagne les commerces et entreprises locales, à commencer par ceux de Velaux. Réservez un créneau : je vous rappelle." },
+    { n:"03", titre:"Un site qui reste à jour", texte:"Pour 30 € par mois : modification de textes et photos, mise à jour des informations et petites corrections." }
+  ];
+  const FAQ = [
+    { q:"Quel est le prix d’un site ?", r:"Le site vitrine simpliste est à 790 €, le site vitrine professionnel à 1 100 € et le site premium sur mesure à 1 500 €. Des options supplémentaires peuvent s’ajouter selon votre projet." },
+    { q:"Quelle différence entre les sites ?", r:"Le site simpliste présente l’essentiel : activité, services, horaires et coordonnées. Le site professionnel ajoute plusieurs pages, vos réalisations, vos avis clients et facilite la prise de contact. Le site premium est entièrement personnalisé, avec animations et système de réservation ou de commande." },
+    { q:"Mon site s’affichera-t-il bien sur téléphone ?", r:"Oui, les sites sont pensés pour s’adapter aux téléphones, tablettes et ordinateurs." },
+    { q:"Que comprend la maintenance mensuelle ?", r:"Pour 30 € par mois : modification de textes et photos, mise à jour des informations, petites corrections et vérification du site." },
+    { q:"Comment commander et payer ?", r:"Ajoutez une offre au panier et renseignez vos informations : vous recevez un numéro de commande et un QR code. Le paiement se fait avec les moyens proposés à la fin de la commande, puis Novexa valide votre commande dès réception." },
+    { q:"Comment démarrer un projet ?", r:"Réservez un créneau dans la section Rendez-vous : je vous rappelle pour parler de votre projet, puis nous avançons ensemble." },
+    { q:"Travaillez-vous avec les commerces locaux ?", r:"Oui, j’accompagne les commerces et entreprises locales, à commencer par ceux de Velaux." }
+  ];
+
+  const E = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ex = E("explore"), btn = E("menu-btn"), header = document.querySelector("header");
+  const tabs = [...ex.querySelectorAll(".tab")], panels = [...ex.querySelectorAll(".panel")], bar = ex.querySelector(".tab-bar");
+  let current = 0;
+
+  E("ex-works").innerHTML = !REALISATIONS.length ? `<div class="soon item" style="--i:0"><p>Prochainement<span aria-hidden="true">…</span></p></div>` : REALISATIONS.map((w,i)=>
+    `<article class="work card-light item" style="--i:${i}">
+       <div class="work-visual" style="background:${w.couleur};${w.sombre?"color:#2B3620":""}"><b>${esc(w.lettre)}</b></div>
+       <div class="work-body"><div class="tag">${esc(w.type)}</div><h3>${esc(w.titre)}</h3><p>${esc(w.texte)}</p></div>
+     </article>`).join("");
+
+  E("ex-reviews").innerHTML = ENGAGEMENTS.map((a,i)=>
+    `<article class="review card-light item" style="--i:${i}">
+       <div><div class="stars" aria-hidden="true">${esc(a.n)}</div><h3 class="eng-t">${esc(a.titre)}</h3></div>
+       <p class="eng-p">${esc(a.texte)}</p>
+     </article>`).join("");
+
+  E("ex-faq").innerHTML = FAQ.map((f,i)=>
+    `<div class="faq-item item" style="--i:${i}">
+       <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-${i}">${esc(f.q)}<span class="plus" aria-hidden="true"></span></button>
+       <div class="faq-a" id="faq-a-${i}" role="region"><div><p>${esc(f.r)}</p></div></div>
+     </div>`).join("");
+
+  E("ex-faq").addEventListener("click", e=>{
+    const q = e.target.closest(".faq-q"); if(!q) return;
+    const item = q.parentElement, wasOpen = item.classList.contains("open");
+    ex.querySelectorAll(".faq-item.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".faq-q").setAttribute("aria-expanded","false"); });
+    if(!wasOpen){ item.classList.add("open"); q.setAttribute("aria-expanded","true"); }
+  });
+
+  function moveBar(){
+    const t = tabs[current];
+    bar.style.width = t.offsetWidth + "px";
+    bar.style.transform = "translateX(" + t.offsetLeft + "px)";
+  }
+  function select(i, focus){
+    current = i;
+    tabs.forEach((t,k)=>{ t.setAttribute("aria-selected", k===i); t.tabIndex = k===i ? 0 : -1; });
+    panels.forEach((p,k)=>{ p.classList.toggle("active", k===i); p.classList.toggle("before", k<i); p.classList.toggle("after", k>i); });
+    moveBar();
+    if(focus) tabs[i].focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener("click", ()=>select(i));
+    t.addEventListener("keydown", e=>{
+      if(e.key==="ArrowRight") { e.preventDefault(); select((i+1)%tabs.length, true); }
+      if(e.key==="ArrowLeft")  { e.preventDefault(); select((i+tabs.length-1)%tabs.length, true); }
+    });
+  });
+
+  function setOpen(open){
+    if(open){
+      const r = btn.getBoundingClientRect();
+      ex.style.setProperty("--ox", (r.left + r.width/2) + "px");
+      ex.style.setProperty("--oy", (r.top + r.height/2) + "px");
+      ex.style.setProperty("--hh", header.offsetHeight + "px");
+    }
+    ex.classList.toggle("open", open);
+    document.documentElement.classList.toggle("lock", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu : réalisations, engagements, FAQ");
+    [...document.body.children].forEach(el=>{ if(el!==header && el!==ex && el.tagName!=="SCRIPT") el.inert = open; });
+    if(open){ moveBar(); setTimeout(()=>tabs[current].focus({preventScroll:true}), 350); }
+    else { btn.focus({preventScroll:true}); }
+  }
+  btn.addEventListener("click", ()=>setOpen(!ex.classList.contains("open")));
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && ex.classList.contains("open")) setOpen(false); });
+  header.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{ if(ex.classList.contains("open")) setOpen(false); }));
+  E("ex-cta").addEventListener("click", ()=>setOpen(false));
+  window.addEventListener("resize", moveBar);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(moveBar);
+  moveBar();
+})();
+</script>
+<script>
+/* QRCode for JavaScript — © 2009 Kazuhiko Arase, licence MIT (intégré pour éviter toute dépendance externe) */
+(function(){var M={},C={};function R(n){n=n.replace("./","");if(C[n])return C[n].exports;var m=C[n]={exports:{}};M[n](m,m.exports,R);return m.exports;}
+M["QR8bitByte"]=function(module,exports,require){var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+M["QRBitBuffer"]=function(module,exports,require){function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+M["QRErrorCorrectLevel"]=function(module,exports,require){module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+M["QRMaskPattern"]=function(module,exports,require){module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+M["QRMath"]=function(module,exports,require){var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+M["QRMode"]=function(module,exports,require){module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+M["QRPolynomial"]=function(module,exports,require){var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+M["QRRSBlock"]=function(module,exports,require){var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+
+
+
+
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+M["QRUtil"]=function(module,exports,require){var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+M["index"]=function(module,exports,require){
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+var Q=R("index"),L=R("QRErrorCorrectLevel");
+window.NovexaQR=function(text){for(var t=3;t<=20;t++){try{var q=new Q(t,L.M);q.addData(text);q.make();var n=q.getModuleCount(),m=[];for(var r=0;r<n;r++){m[r]=[];for(var c=0;c<n;c++)m[r][c]=q.isDark(r,c);}return m;}catch(e){}}throw new Error("QR trop long");};
+})();
+</script>
+<script>
+(function(){var r=document.documentElement,it=document.getElementById("nxintro");
+if(!r.classList.contains("anim")){if(it)it.remove();return}
+var nb=document.getElementById("nxname"),t=nb.textContent;nb.textContent="";
+t.split("").forEach(function(c,i){var s=document.createElement("span");s.textContent=c;s.style.setProperty("--i",i);nb.appendChild(s)});
+var go=false;
+function end(){r.classList.remove("intro-lock");if(it)it.remove()}
+function open(){if(go)return;go=true;r.classList.add("go");it.classList.add("open");setTimeout(end,1350)}
+it.addEventListener("click",open);setTimeout(open,2400);
+})();
+</script>
+</body>
+</html>
