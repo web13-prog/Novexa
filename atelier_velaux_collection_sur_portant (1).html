@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER VELAUX — Collection sur Portant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Instrument Sans", "system-ui", "sans-serif"],
+            serif: ["Bricolage Grotesque", "Georgia", "serif"],
+          },
+          colors: {
+            paper: "#eceff5",
+            surface: "#ffffff",
+            ink: "#0f1733",
+            muted: "#505a78",
+            line: "#d5dae6",
+            accent: "#2340c9",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #eceff5;
+      color: #0f1733;
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .rail-scene {
+      perspective: 1150px;
+    }
+
+    .garment-card {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .garment-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .garment-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes subtleSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: subtleSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom scrollbar for drawers/modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4cfc3;
+      border-radius: 9999px;
+    }
+  </style>
+  <style>
+    html { scroll-behavior: smooth; }
+    #hero { position: relative; height: calc(100svh - 4rem); min-height: 540px; overflow: hidden; background: radial-gradient(120% 90% at 70% 30%, #2b47cf, #0f1733 70%); color: #fff; }
+    #carou { position: absolute; right: 4vw; top: 6%; width: 50vw; height: 70%; perspective: 1100px; touch-action: pan-y; cursor: grab; }
+    #carou::before { content: ""; position: absolute; inset: 8%; background: radial-gradient(closest-side, var(--dye, #f0b429), transparent); opacity: .45; transition: background .5s; }
+    #carou > div { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+    #carou figure { position: absolute; width: var(--cw); margin: 0; left: calc(var(--cw) / -2); top: calc(var(--cw) * -.78); backface-visibility: visible; }
+    #carou figure svg { width: 100% !important; height: auto !important; filter: drop-shadow(0 18px 18px #0006); }
+    #hero h1 { position: absolute; left: 5vw; bottom: 19%; font: 800 clamp(3rem, 9vw, 8.5rem)/.88 "Bricolage Grotesque", sans-serif; letter-spacing: -.04em; pointer-events: none; text-shadow: 0 8px 40px #0f173399; }
+    #hbar { position: absolute; left: 5vw; right: 5vw; bottom: 5%; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    #hbar a { background: #f0b429; color: #0f1733; padding: .9rem 1.6rem; border-radius: 99px; font-weight: 600; }
+    #dyes { display: flex; gap: .6rem; }
+    #dyes button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; transition: transform .2s; }
+    #dyes button:hover, #dyes .on { transform: scale(1.3); }
+
+    /* Intro fluide avec fond bleu et effet rideau, sans trait au milieu */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3vh;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 40%, #2b47cf, #0f1733 70%);
+      color: #fff;
+      transform: translateY(0);
+      will-change: transform;
+      animation: curtainUp 1s 2.5s cubic-bezier(.77, 0, .18, 1) forwards;
+    }
+    #fil {
+      display: flex;
+      justify-content: center;
+      gap: 1.5vw;
+      width: 100%;
+      height: min(32vw, 28vh);
+    }
+    #fil svg {
+      width: min(17vw, 145px);
+      height: 100% !important;
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      animation: clothFade 0.8s calc(var(--k) * 0.14s) cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    #intro b {
+      font: 800 clamp(2.2rem, 9vw, 5.5rem) "Bricolage Grotesque", sans-serif;
+      display: flex;
+      perspective: 600px;
+    }
+    #intro span {
+      animation: flip .6s both;
+      white-space: pre;
+    }
+    @keyframes clothFade {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes curtainUp {
+      to {
+        transform: translateY(-100%);
+        visibility: hidden;
+      }
+    }
+    @keyframes flip { from { opacity: 0; transform: rotateX(-100deg) translateY(40px); } }
+
+    #orbit { height: 320vh; background: #0f1733; color: #fff; }
+    #orbit > div { position: sticky; top: 4rem; height: calc(100svh - 4rem); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 1400px; }
+    #orbit h2 { position: absolute; top: 6%; font: 800 clamp(1.8rem, 5vw, 4rem) "Bricolage Grotesque"; }
+    #ring { position: relative; width: min(240px, 48vw); height: 380px; transform-style: preserve-3d; }
+    #ring button { position: absolute; inset: 0; border-radius: 120px 120px 16px 16px; background: linear-gradient(#f4f6fb, #b9c3e0); color: #0f1733; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .3rem; backface-visibility: hidden; box-shadow: 0 30px 60px #0008; }
+    #infos { max-width: 52rem; margin: auto; padding: 5rem 1.25rem; }
+    #infos details { border-bottom: 1px solid #d5dae6; padding: 1.1rem 0; }
+    #infos summary { font-weight: 600; cursor: pointer; }
+    #infos p { margin-top: .6rem; color: #505a78; }
+    @media(prefers-reduced-motion:reduce) { #intro { display: none; } html { scroll-behavior: auto; } }
+  </style>
+  <style>
+    /* Portant 3D */
+    #orbit { height: 340vh; background: #fff; color: #0f1733; }
+    #orbit > div { justify-content: flex-start; perspective: none; background: radial-gradient(90% 60% at 50% 45%, #fff, #e6e9f0); }
+    #orbit h2 { position: static; padding: 3vh 1rem 0; text-align: center; font-size: clamp(1.6rem, 3.6vw, 3rem); line-height: 1.1; }
+    #stage { flex: 1; min-height: 0; width: 100%; touch-action: pan-y; cursor: grab; display: block; }
+    #stage.drag { cursor: grabbing; }
+    #cap { text-align: center; padding: 0 1rem 3vh; min-height: 11.5rem; }
+    #capName { font: 700 clamp(1.3rem, 2.6vw, 2rem) "Bricolage Grotesque", sans-serif; transition: color .4s; }
+    #capDesc { max-width: 34rem; margin: .3rem auto .8rem; color: #505a78; font-size: .9rem; }
+    #cap button { border-radius: 99px; padding: .65rem 1.3rem; font-weight: 600; font-size: .875rem; background: #0f1733; color: #fff; transition: transform .2s; }
+    #cap button:hover { transform: translateY(-2px); }
+    #cap button.arrow { background: #fff; color: #0f1733; border: 1px solid #d5dae6; margin: 0 .35rem; }
+    @media(max-height:700px) { #capDesc { display: none; } #cap { min-height: 7rem; } }
+
+    /* Texte animé synchronisé avec le lever du rideau */
+    .w { display: inline-block; white-space: nowrap; }
+    .l { display: inline-block; }
+    #hero h1 .l {
+      animation: rise .8s cubic-bezier(.2, 1.4, .4, 1) both;
+      animation-delay: calc(2.6s + var(--i) * 40ms);
+    }
+    #hero h1 .dyed .l {
+      color: var(--dye, #f0b429);
+      transition: color .5s;
+      animation: rise .8s cubic-bezier(.2, 1.4, .4, 1) both, wave 5s ease-in-out infinite;
+      animation-delay: calc(2.6s + var(--i) * 40ms), calc(4.2s + var(--i) * 70ms);
+    }
+    .reveal .w { opacity: 0; transform: translateY(.6em) rotate(4deg); }
+    .reveal.in .w { animation: word .8s cubic-bezier(.2, 1.2, .4, 1) forwards; animation-delay: calc(var(--i) * 80ms); }
+    #capName .l { animation: rise .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i) * 18ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(.55em) rotate(8deg); } to { opacity: 1; transform: none; } }
+    @keyframes wave { 0%, 18%, 100% { translate: 0 0; } 9% { translate: 0 -.09em; } }
+    @keyframes word { 0% { opacity: 0; transform: translateY(.6em) rotate(4deg); color: #e0672f; } 55% { color: #2340c9; } 100% { opacity: 1; transform: none; } }
+    @media(prefers-reduced-motion:reduce) { .l, .w { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+    html, body { overflow-x: clip; max-width: 100%; }
+    #stage { min-width: 0; max-width: 100%; }
+    #orbit > div > * { max-width: 100%; }
+    header .max-w-7xl { flex-wrap: wrap; gap: .5rem; }
+    @media(max-width:900px), (orientation:portrait) {
+      #carou { left: 0; right: 0; top: 2%; width: 100%; height: 52%; }
+      #hero { min-height: 620px; }
+      #hero h1 { bottom: 21%; font-size: clamp(3rem, 13vw, 7rem); }
+    }
+    @media(max-width:900px) {
+      header button { padding: .4rem .6rem; }
+      header button:has(#autoplayLabel) { display: none; }
+    }
+    @media(orientation:landscape) and (max-height:520px) {
+      #hero { min-height: 0; }
+      #hero h1 { bottom: 24%; font-size: 2.6rem; }
+      #carou { left: auto; top: 0; width: 52%; height: 90%; }
+      #orbit h2 { display: none; }
+      #capDesc { display: none; }
+      #cap { min-height: 0; padding-bottom: .4rem; }
+    }
+    @media(pointer:coarse) {
+      #cap button, #dyes button { min-width: 44px; min-height: 44px; }
+    }
+    /* Téléphone : chaque élément a sa place, rien ne se superpose */
+    @media(max-width:640px), (max-width:900px) and (orientation:portrait) {
+      #hero { height: auto; min-height: calc(100svh - 4rem); display: flex; flex-direction: column; }
+      #hero #carou { position: relative; inset: auto; width: 100%; height: auto; flex: 1; min-height: 290px; }
+      #hero h1 { position: static; padding: 0 6vw; margin: 0 0 1.1rem; font-size: clamp(2.6rem, 13vw, 6rem); line-height: .95; }
+      #hbar { position: static; flex-direction: column; align-items: stretch; gap: 1.1rem; padding: 0 6vw 1.5rem; text-align: center; }
+      #dyes { justify-content: center; gap: 1rem; }
+    }
+    @media(max-width:640px) {
+      header .max-w-7xl { flex-wrap: nowrap; }
+      #orbit h2 { font-size: 1.45rem; padding-top: 1.2rem; }
+      #cap { min-height: 0; padding-bottom: 1rem; }
+      #capName { font-size: 1.15rem; line-height: 1.25; min-height: 2.9rem; }
+      #capDesc { font-size: .8rem; line-height: 1.4; margin-bottom: .7rem; }
+      #portant-interactif .truncate { white-space: normal; line-height: 1.25; }
+      #infos { padding: 3rem 1.25rem; }
+    }
+    @media(max-width:640px) and (max-height:700px) { #capDesc { display: none; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent selection:text-white">
+  <!-- SVG Definitions for Garment Volume, Grain, Wood & Metal -->
+  <svg aria-hidden="true" width="0" height="0" class="absolute pointer-events-none">
+    <defs>
+      <linearGradient id="av-volume" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.28" />
+        <stop offset="18%" stop-color="#000000" stop-opacity="0.08" />
+        <stop offset="45%" stop-color="#ffffff" stop-opacity="0.1" />
+        <stop offset="75%" stop-color="#000000" stop-opacity="0.09" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.32" />
+      </linearGradient>
+      <linearGradient id="av-drape" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+        <stop offset="25%" stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="80%" stop-color="#000000" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+      </linearGradient>
+      <linearGradient id="av-wood" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#c48b5a" />
+        <stop offset="50%" stop-color="#966136" />
+        <stop offset="100%" stop-color="#693f1e" />
+      </linearGradient>
+      <linearGradient id="av-chrome" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="#9ca3af" />
+        <stop offset="40%" stop-color="#f9fafb" />
+        <stop offset="80%" stop-color="#6b7280" />
+        <stop offset="100%" stop-color="#d1d5db" />
+      </linearGradient>
+      <pattern id="av-knit" width="5" height="4" patternUnits="userSpaceOnUse">
+        <path d="M0,0 L2.5,4 L5,0" fill="none" stroke="#000000" stroke-opacity="0.1" stroke-width="0.7" />
+      </pattern>
+      <pattern id="av-rib" width="2.8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="1.1" height="8" fill="#000000" fill-opacity="0.18" />
+        <rect x="1.4" width="0.7" height="8" fill="#ffffff" fill-opacity="0.1" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="#top" class="flex items-baseline gap-2.5 group">
+          <span class="font-serif text-xl sm:text-2xl tracking-tight font-medium text-ink">Atelier Velaux</span>
+          <span class="hidden md:inline text-[11px] uppercase tracking-[0.2em] text-muted">Automne / Hiver</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center gap-6 text-sm text-muted">
+          <a href="#portant-interactif" class="hover:text-ink transition-colors">Portant</a>
+          <a href="#catalogue" class="hover:text-ink transition-colors">Collection</a>
+          <a href="#savoir-faire" class="hover:text-ink transition-colors">Savoir-faire</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="toggleAutoplayBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-line bg-surface hover:border-ink/40 text-xs font-medium text-ink flex items-center gap-1.5 transition-colors"
+          aria-pressed="true"
+        >
+          <span id="autoplayDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="autoplayLabel">Lecture auto : Active</span>
+        </button>
+
+        <button
+          id="openCartBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full bg-ink text-white hover:bg-accent text-xs sm:text-sm font-medium flex items-center gap-2 transition-colors shadow-sm"
+        >
+          <span>Panier</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-white text-ink text-xs font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Message Banner (replaces alert/confirm) -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-ink text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center justify-between gap-3 text-xs sm:text-sm">
+    <span id="toastText"></span>
+    <button id="toastCloseBtn" type="button" class="text-white/70 hover:text-white text-xs uppercase tracking-wider px-2 py-1 rounded-lg">Fermer</button>
+  </div>
+
+  <main id="top" class="flex-1">
+    <section id="hero">
+      <div id="carou" aria-hidden="true"><div></div></div>
+      <h1>La matière<br>prend vie.</h1>
+      <div id="hbar">
+        <a href="#orbit">Voir les six pièces</a>
+        <div id="dyes" aria-label="Couleur du tissu"></div>
+      </div>
+    </section>
+
+    <section id="orbit">
+      <div>
+        <h2 class="reveal">Parcourez le portant, pièce par pièce</h2>
+        <canvas id="stage" aria-label="Portant en 3D : faites glisser ou utilisez les flèches"></canvas>
+        <div id="cap">
+          <p id="capName" aria-live="polite"></p>
+          <p id="capDesc"></p>
+          <button type="button" class="arrow" id="rPrev" aria-label="Pièce précédente">‹</button>
+          <button type="button" id="rOpen">Voir la pièce</button>
+          <button type="button" class="arrow" id="rNext" aria-label="Pièce suivante">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Clothing Rail Hero Section -->
+    <section id="portant-interactif" class="border-b border-line bg-gradient-to-b from-[#dbe1f0] to-paper py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.22em] text-muted font-medium">Galerie Interactive sur Portant</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
+              Inspectez chaque pièce sous tous ses angles.
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Sélectionnez une pièce sur le portant pour basculer entre la vue de face, de dos ou de profil, changer de cintre et ouvrir la fiche technique.
+            </p>
+          </div>
+
+          <!-- Rail Controls -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex rounded-full bg-surface border border-line p-1 text-xs">
+              <button type="button" data-hanger="wood" class="hanger-btn px-3 py-1.5 rounded-full font-medium bg-ink text-white transition-colors">Cintre Bois</button>
+              <button type="button" data-hanger="matte" class="hanger-btn px-3 py-1.5 rounded-full font-medium text-muted hover:text-ink transition-colors">Cintre Mat</button>
+              <button type="button" data-hanger="none" class="hanger-btn px-3 py-1.5 rounded-full font-medium text-muted hover:text-ink transition-colors">Sans Cintre</button>
+            </div>
+
+            <div class="inline-flex rounded-full bg-surface border border-line p-1 text-xs">
+              <button type="button" data-angle="front" class="angle-btn px-3 py-1.5 rounded-full font-medium bg-accent text-white transition-colors">Face</button>
+              <button type="button" data-angle="back" class="angle-btn px-3 py-1.5 rounded-full font-medium text-muted hover:text-ink transition-colors">Dos</button>
+              <button type="button" data-angle="side" class="angle-btn px-3 py-1.5 rounded-full font-medium text-muted hover:text-ink transition-colors">Profil</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Rail Bar -->
+        <div class="relative pt-3 pb-6">
+          <div aria-hidden="true" class="h-2.5 w-full rounded-full bg-gradient-to-b from-[#d9d4c7] via-[#b5afa0] to-[#7f796c] shadow-inner border border-black/10 mb-4"></div>
+
+          <div id="railTrack" class="rail-scene grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 items-start">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Active Garment Spotlight Bar -->
+        <div id="spotlightBar" class="mt-4 bg-surface border border-line rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-muted">Pièce mise en avant</span>
+              <span id="spotlightTag" class="px-2.5 py-0.5 rounded-full bg-paper border border-line text-xs font-medium text-ink"></span>
+            </div>
+            <h2 id="spotlightTitle" class="font-serif text-xl sm:text-2xl text-ink"></h2>
+            <p id="spotlightDesc" class="text-xs sm:text-sm text-muted"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="prevGarmentBtn" type="button" class="px-3.5 py-2 rounded-full border border-line bg-paper hover:bg-line/50 text-xs sm:text-sm font-medium text-ink transition-colors">
+              Précédente
+            </button>
+            <button id="nextGarmentBtn" type="button" class="px-3.5 py-2 rounded-full border border-line bg-paper hover:bg-line/50 text-xs sm:text-sm font-medium text-ink transition-colors">
+              Suivante
+            </button>
+            <button id="inspectSpotlightBtn" type="button" class="px-4 py-2 rounded-full bg-ink hover:bg-accent text-white text-xs sm:text-sm font-medium transition-colors">
+              Inspecter &amp; Choisir
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Category Filtering -->
+    <section id="catalogue" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-muted mb-1.5">Sélection Éditoriale</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink">La Collection Complète</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="categoryFilters" role="tablist" aria-label="Filtrer par catégorie" class="flex flex-wrap gap-1.5 bg-surface p-1.5 rounded-2xl border border-line">
+          <button type="button" role="tab" aria-selected="true" data-category="all" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-ink text-white transition-colors">Tout (6)</button>
+          <button type="button" role="tab" aria-selected="false" data-category="tee" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">T-Shirts</button>
+          <button type="button" role="tab" aria-selected="false" data-category="knit" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">Mailles</button>
+          <button type="button" role="tab" aria-selected="false" data-category="hoodie" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">Hoodies</button>
+          <button type="button" role="tab" aria-selected="false" data-category="shirt" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">Chemises</button>
+          <button type="button" role="tab" aria-selected="false" data-category="jacket" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">Vestes</button>
+          <button type="button" role="tab" aria-selected="false" data-category="coat" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors">Manteaux</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Craftsmanship / Savoir-faire -->
+    <section id="savoir-faire" class="border-t border-line bg-surface py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.2em] text-muted">01 — Matières</span>
+          <h3 class="font-serif text-xl text-ink">Fibres Naturelles &amp; Titrage</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Coton peigné haute densité, laine mérinos filée en Europe et draps de laine structurés conçus pour garder leur tombé saison après saison.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.2em] text-muted">02 — Coupe</span>
+          <h3 class="font-serif text-xl text-ink">Volume Mesuré &amp; Aisance</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Épaules légèrement descendues, coutures renforcées et bords-côtes durables permettant de superposer chemises, mailles et manteaux sans contrainte.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.2em] text-muted">03 — Expédition</span>
+          <h3 class="font-serif text-xl text-ink">Préparation Soignée &amp; Retours 30j</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Expédition sous 24 heures ouvrées depuis notre atelier en Provence, avec retours et échanges simplifiés sous 30 jours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="infos">
+      <h2 class="font-serif text-4xl mb-4">Avant de commander</h2>
+      <details>
+        <summary>Quand ma commande part-elle ?</summary>
+        <p>Sous 24 heures ouvrées depuis notre atelier en Provence.</p>
+      </details>
+      <details>
+        <summary>Puis-je retourner un article ?</summary>
+        <p>Oui, retours et échanges sous 30 jours.</p>
+      </details>
+      <details>
+        <summary>Comment choisir ma taille ?</summary>
+        <p>Les pièces vont du XS au XL, avec des épaules légèrement descendues. [À compléter : tableau des mesures réelles]</p>
+      </details>
+      <details>
+        <summary>Comment entretenir mes vêtements ?</summary>
+        <p>Lavage doux à 30 °C pour le T-shirt. [À compléter : consignes pour la maille, la laine et les autres pièces]</p>
+      </details>
+      <details>
+        <summary>Comment nous contacter ?</summary>
+        <p>[À compléter : e-mail, téléphone, adresse et horaires]</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-line bg-paper py-8 text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© <span id="yearSpan">2026</span> Atelier Velaux — Tous droits réservés.</p>
+      <p>Galerie sur portant interactive • Paiement sécurisé • Retours gratuits en France</p>
+    </div>
+  </footer>
+
+  <!-- Detail Inspection Modal -->
+  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-surface border border-line rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-up">
+      <div class="sticky top-0 z-10 bg-surface/95 backdrop-blur-xs border-b border-line px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="modalCategory" class="text-[11px] uppercase tracking-[0.2em] text-muted"></span>
+          <h3 id="modalTitle" class="font-serif text-2xl text-ink"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-line hover:bg-paper text-xs font-medium text-ink transition-colors">
+          Fermer
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Preview Stage -->
+        <div class="bg-paper border border-line rounded-2xl p-5 flex flex-col items-center">
+          <div id="modalGarmentStage" class="w-48 h-72 flex items-center justify-center"></div>
+          <div class="mt-4 inline-flex rounded-full bg-surface border border-line p-1 text-xs">
+            <button type="button" data-modal-angle="front" class="modal-angle-btn px-3 py-1 rounded-full font-medium bg-ink text-white">Face</button>
+            <button type="button" data-modal-angle="back" class="modal-angle-btn px-3 py-1 rounded-full font-medium text-muted hover:text-ink">Dos</button>
+            <button type="button" data-modal-angle="side" class="modal-angle-btn px-3 py-1 rounded-full font-medium text-muted hover:text-ink">Profil</button>
+          </div>
+        </div>
+
+        <!-- Specs & Purchase Controls -->
+        <div class="space-y-5">
+          <div class="flex items-baseline justify-between">
+            <span id="modalPrice" class="text-2xl font-semibold text-ink"></span>
+            <span id="modalTag" class="text-xs px-2.5 py-1 rounded-full bg-paper border border-line text-muted"></span>
+          </div>
+
+          <p id="modalDescription" class="text-sm text-muted leading-relaxed"></p>
+
+          <!-- Color Selector -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-muted font-medium mb-2">Teinte</label>
+            <div id="modalColors" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-muted font-medium mb-2">Taille</label>
+            <div id="modalSizes" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Details List -->
+          <ul id="modalDetails" class="space-y-1.5 text-xs sm:text-sm text-ink border-t border-line pt-4"></ul>
+
+          <button id="modalAddToCartBtn" type="button" class="w-full py-3 px-5 rounded-full bg-ink hover:bg-accent text-white text-sm font-medium transition-colors shadow-sm">
+            Ajouter au panier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Bag Drawer -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs">
+    <aside id="cartDrawer" role="dialog" aria-modal="true" aria-label="Panier d'achat" class="ml-auto h-full w-full max-w-md bg-surface border-l border-line shadow-2xl flex flex-col justify-between animate-fade-up">
+      <div class="p-5 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl text-ink">Votre Panier</h2>
+          <p id="cartSubtitle" class="text-xs text-muted">0 article sélectionné</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-line hover:bg-paper text-xs font-medium text-ink transition-colors">
+          Fermer
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Cart items rendered here -->
+      </div>
+
+      <div class="p-5 border-t border-line bg-paper space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-muted">
+            <span>Sous-total</span>
+            <span id="cartSubtotal">0,00 €</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Livraison (France métropolitaine)</span>
+            <span id="cartShipping">Offerte dès 150 €</span>
+          </div>
+          <div class="flex justify-between font-semibold text-ink text-base pt-2 border-t border-line">
+            <span>Total estimé</span>
+            <span id="cartTotal">0,00 €</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" type="button" class="w-full py-3 px-5 rounded-full bg-accent hover:bg-ink text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none">
+          Valider la commande
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Intro Rideau -->
+  <div id="intro" aria-hidden="true">
+    <div id="fil"></div>
+    <b></b>
+  </div>
+
+  <script>
+    // Démarrage immédiat des animations sans blocage
+    document.documentElement.classList.add("go");
+
+    // =========================================================================
+    // 1. Données de la Collection (T-Shirts, Mailles, Hoodies, Chemises, Vestes, Manteaux)
+    // =========================================================================
+    const GARMENTS = [
+      {
+        id: "tee-brume",
+        name: "T-Shirt Lourd Brume",
+        category: "tee",
+        categoryLabel: "T-Shirt",
+        price: 58,
+        tag: "280 g/m² • Coton bio",
+        description: "Coupe droite structurée avec col bord-côte épais et coutures doubles résistantes.",
+        defaultColor: "#6d7f77",
+        trim: "#4d5c55",
+        swatches: [
+          { label: "Sauge Brume", hex: "#6d7f77", trim: "#4d5c55" },
+          { label: "Craie Naturelle", hex: "#e6e1d6", trim: "#c7c0b0" },
+          { label: "Encre Douce", hex: "#282c34", trim: "#181a1f" }
+        ],
+        details: [
+          "100 % coton biologique peigné",
+          "Col rond renforcé 2,2 cm",
+          "Lavage doux à 30 °C conseillé"
+        ]
+      },
+      {
+        id: "knit-sable",
+        name: "Pull Maille Mérinos Sable",
+        category: "knit",
+        categoryLabel: "Maille",
+        price: 138,
+        tag: "Jauge 7 • Mérinos",
+        description: "Maille côtelée respirante au toucher sec et doux, idéale à même la peau ou sur chemise.",
+        defaultColor: "#c8b294",
+        trim: "#a78e6d",
+        swatches: [
+          { label: "Sable Doré", hex: "#c8b294", trim: "#a78e6d" },
+          { label: "Terre Cuite", hex: "#a45c42", trim: "#7d432e" },
+          { label: "Gris Galet", hex: "#8e9296", trim: "#686c70" }
+        ],
+        details: [
+          "100 % laine mérinos extra-fine",
+          "Finitions bords-côtes poignets et taille",
+          "Coupe légèrement ample"
+        ]
+      },
+      {
+        id: "hoodie-ardoise",
+        name: "Hoodie Épais Ardoise",
+        category: "hoodie",
+        categoryLabel: "Hoodie",
+        price: 145,
+        tag: "490 g/m² • Molleton",
+        description: "Molleton bouclé lourd avec capuche doublée, cordons assortis et poche kangourou.",
+        defaultColor: "#394654",
+        trim: "#242d37",
+        swatches: [
+          { label: "Bleu Ardoise", hex: "#394654", trim: "#242d37" },
+          { label: "Avoine Chinée", hex: "#d6cfc2", trim: "#b5aca0" },
+          { label: "Bordeaux Profond", hex: "#682c37", trim: "#471c24" }
+        ],
+        details: [
+          "Molleton 490 g/m² intérieur bouclettes",
+          "Capuche double épaisseur sans couture frontale",
+          "Poche kangourou à surpiqûres doubles"
+        ]
+      },
+      {
+        id: "shirt-lin",
+        name: "Surchemise Oxford Lin & Coton",
+        category: "shirt",
+        categoryLabel: "Chemise",
+        price: 118,
+        tag: "Oxford • Boutons corozo",
+        description: "Chemise polyvalente à poches poitrine plaquées et base arrondie, parfaite ouverte ou boutonnée.",
+        defaultColor: "#dce4e8",
+        trim: "#b8c4ca",
+        swatches: [
+          { label: "Ciel Pâle", hex: "#dce4e8", trim: "#b8c4ca" },
+          { label: "Olive Doux", hex: "#7c8868", trim: "#5b654b" },
+          { label: "Bleu Nuit", hex: "#223042", trim: "#151e2b" }
+        ],
+        details: [
+          "70 % coton, 30 % lin tissage Oxford",
+          "Deux poches poitrine à rabat",
+          "Boutons en corozo naturel"
+        ]
+      },
+      {
+        id: "jacket-atelier",
+        name: "Veste d'Atelier Sergé",
+        category: "jacket",
+        categoryLabel: "Veste",
+        price: 185,
+        tag: "Sergé 360 g/m² • Mixte",
+        description: "Inspirée des vestes de travail françaises avec poches basses spacieuses et col cranté discret.",
+        defaultColor: "#4f5d4e",
+        trim: "#343e33",
+        swatches: [
+          { label: "Vert Mousse", hex: "#4f5d4e", trim: "#343e33" },
+          { label: "Châtaigne", hex: "#7d543c", trim: "#573928" },
+          { label: "Noir Charbon", hex: "#232322", trim: "#121211" }
+        ],
+        details: [
+          "Sergé de coton dense et résistant",
+          "Poche poitrine intérieure et deux poches avant",
+          "Boutonnage frontal discret"
+        ]
+      },
+      {
+        id: "coat-long",
+        name: "Manteau Long Drap de Laine",
+        category: "coat",
+        categoryLabel: "Manteau",
+        price: 295,
+        tag: "Laine recyclée • Coupe longue",
+        description: "Manteau mi-mollet au tombé fluide avec larges revers et ceinture/boutonnage sobre.",
+        defaultColor: "#2d2a28",
+        trim: "#171514",
+        swatches: [
+          { label: "Anthracite", hex: "#2d2a28", trim: "#171514" },
+          { label: "Camel Chaud", hex: "#b58255", trim: "#8a603b" },
+          { label: "Gris Fumé", hex: "#5a5c5e", trim: "#3e4042" }
+        ],
+        details: [
+          "80 % laine, 20 % polyamide",
+          "Longueur couvrante jusqu'au bas du genou",
+          "Poches passepoilées profondes"
+        ]
+      }
+    ];
+
+    const SIZES = ["XS", "S", "M", "L", "XL"];
+
+    // =========================================================================
+    // 2. État de l'Application
+    // =========================================================================
+    const state = {
+      activeIndex: 0,
+      angle: "front",
+      hanger: "wood",
+      autoplay: true,
+      category: "all",
+      modalGarmentId: null,
+      modalAngle: "front",
+      modalColorHex: null,
+      modalTrimHex: null,
+      modalSize: "M",
+      cart: []
+    };
+
+    let autoplayTimer = null;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. Rendu SVG des Vêtements (Face, Dos, Profil) & Cintres
+    // =========================================================================
+    function renderHangerSVG(hangerType) {
+      if (hangerType === "none") return "";
+      const fillBar = hangerType === "wood" ? "url(#av-wood)" : "#27272a";
+      const hiOpacity = hangerType === "wood" ? "0.35" : "0.18";
+      return `
+        <svg viewBox="0 0 200 58" class="w-full h-11 overflow-visible pointer-events-none select-none" aria-hidden="true">
+          <path d="M100,34 L100,5 C100,1.5 104,1.5 105.5,4" fill="none" stroke="url(#av-chrome)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M36,52 Q70,35 100,33 Q130,35 164,52" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="8.5" stroke-linecap="round" transform="translate(0,1.5)" />
+          <path d="M36,52 Q70,35 100,33 Q130,35 164,52" fill="none" stroke="${fillBar}" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M39,49.5 Q71,33 100,31 Q129,33 161,49.5" fill="none" stroke="#ffffff" stroke-opacity="${hiOpacity}" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function getGarmentPaths(kind, viewAngle) {
+      if (viewAngle === "side") {
+        const hemMap = { tee: 235, knit: 230, hoodie: 234, shirt: 242, jacket: 232, coat: 288 };
+        const hem = hemMap[kind] || 235;
+        const hood = kind === "hoodie"
+          ? `<path d="M108,42 C128,32 138,52 133,74 C129,88 116,92 111,84 Z" fill-opacity="0.88" />`
+          : "";
+        return `
+          ${hood}
+          <path d="M84,56 C83,96 86,140 84,185 C83,205 84,${hem - 10} 85,${hem} C93,${hem + 4} 108,${hem + 4} 115,${hem} C116,${hem - 10} 117,205 116,185 C114,140 117,96 115,56 Z" />
+          <path d="M84,52 C84,43 90,39 100,39 C110,39 116,43 116,52 L119,115 C116,118 86,118 82,115 Z" fill-opacity="0.94" />
+        `;
+      }
+
+      const isBack = viewAngle === "back";
+      const neck = isBack
+        ? "M80,32 C90,29 110,29 120,32"
+        : "M80,32 C88,43 112,43 120,32";
+
+      switch (kind) {
+        case "tee":
+          return `<path d="${neck} C134,34 148,38 158,44 L186,88 C180,96 172,102 166,105 L153,98 L153,234 C128,239 72,239 47,234 L47,98 L34,105 C28,102 20,96 14,88 L42,44 C52,38 66,34 80,32 Z" />`;
+        case "knit":
+          return `
+            <path d="${neck} L158,44 C163,50 165,58 165,68 L165,226 C140,231 60,231 35,226 L35,68 C35,58 37,50 42,44 Z" />
+            <path d="M42,44 C31,50 26,60 25,75 L19,215 C26,220 36,221 44,218 L48,96 Z" />
+            <path d="M158,44 C169,50 174,60 175,75 L181,215 C174,220 164,221 156,218 L152,96 Z" />
+          `;
+        case "hoodie":
+          return `
+            ${!isBack ? `<path d="M72,38 C64,24 68,10 86,6 L114,6 C132,10 136,24 128,38 C115,28 85,28 72,38 Z" fill-opacity="0.86" />` : ""}
+            <path d="${neck} L160,46 C165,52 166,60 166,70 L166,228 C141,233 59,233 34,228 L34,70 C34,60 35,52 40,46 Z" />
+            <path d="M40,46 C29,52 24,62 23,78 L18,217 C25,222 35,223 43,220 L47,98 Z" />
+            <path d="M160,46 C171,52 176,62 177,78 L182,217 C175,222 165,223 157,220 L153,98 Z" />
+          `;
+        case "shirt":
+          return `
+            <path d="${neck} L160,45 C165,51 166,58 166,68 L164,232 C142,241 118,239 100,235 C82,239 58,241 36,232 L34,68 C34,58 35,51 40,45 Z" />
+            <path d="M40,45 C29,51 25,61 24,76 L20,204 L45,206 L47,96 Z" />
+            <path d="M160,45 C171,51 175,61 176,76 L180,204 L155,206 L153,96 Z" />
+          `;
+        case "jacket":
+          return `
+            <path d="${neck} L162,46 C167,52 168,60 168,70 L167,230 L33,230 L32,70 C32,60 33,52 38,46 Z" />
+            <path d="M38,46 C27,52 23,62 22,78 L18,218 C25,222 36,222 44,219 L46,98 Z" />
+            <path d="M162,46 C173,52 177,62 178,78 L182,218 C175,222 164,222 156,219 L154,98 Z" />
+          `;
+        case "coat":
+        default:
+          return `
+            <path d="${neck} L164,48 C169,54 170,62 170,72 L175,292 L25,292 L30,72 C30,62 31,54 36,48 Z" />
+            <path d="M36,48 C25,54 21,64 20,80 L15,240 C22,244 33,244 41,241 L45,102 Z" />
+            <path d="M164,48 C175,54 179,64 180,80 L185,240 C178,244 167,244 159,241 L155,102 Z" />
+          `;
+      }
+    }
+
+    function renderGarmentDetailsSVG(kind, viewAngle, trimColor) {
+      if (viewAngle === "side") return "";
+      const isBack = viewAngle === "back";
+      let details = `
+        <path d="M68,66 C65,112 70,155 66,210" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M132,68 C135,114 130,155 134,210" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2.2" stroke-linecap="round" />
+      `;
+
+      if (kind === "shirt" && !isBack) {
+        details += `
+          <line x1="100" y1="42" x2="100" y2="235" stroke="#000000" stroke-opacity="0.22" stroke-width="1.2" />
+          <rect x="56" y="84" width="30" height="32" rx="2" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1" />
+          <rect x="114" y="84" width="30" height="32" rx="2" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1" />
+          <circle cx="100" cy="76" r="2.2" fill="${trimColor}" />
+          <circle cx="100" cy="112" r="2.2" fill="${trimColor}" />
+          <circle cx="100" cy="148" r="2.2" fill="${trimColor}" />
+          <circle cx="100" cy="184" r="2.2" fill="${trimColor}" />
+        `;
+      } else if (kind === "hoodie" && !isBack) {
+        details += `
+          <path d="M62,150 L138,150 L149,196 L51,196 Z" fill="#000000" fill-opacity="0.06" stroke="#000000" stroke-opacity="0.16" stroke-width="1" />
+          <line x1="91" y1="46" x2="90" y2="96" stroke="${trimColor}" stroke-width="2" stroke-linecap="round" />
+          <line x1="109" y1="46" x2="110" y2="96" stroke="${trimColor}" stroke-width="2" stroke-linecap="round" />
+        `;
+      } else if (kind === "jacket" && !isBack) {
+        details += `
+          <line x1="100" y1="42" x2="100" y2="230" stroke="#000000" stroke-opacity="0.25" stroke-width="1.4" />
+          <rect x="48" y="152" width="38" height="44" rx="2" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1" />
+          <rect x="114" y="152" width="38" height="44" rx="2" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1" />
+        `;
+      } else if (kind === "coat" && !isBack) {
+        details += `
+          <line x1="100" y1="44" x2="100" y2="292" stroke="#000000" stroke-opacity="0.22" stroke-width="1.4" />
+          <line x1="44" y1="210" x2="84" y2="210" stroke="#000000" stroke-opacity="0.2" stroke-width="1.2" />
+          <line x1="116" y1="210" x2="156" y2="210" stroke="#000000" stroke-opacity="0.2" stroke-width="1.2" />
+          <circle cx="111" cy="148" r="2.6" fill="${trimColor}" />
+          <circle cx="111" cy="186" r="2.6" fill="${trimColor}" />
+          <circle cx="111" cy="224" r="2.6" fill="${trimColor}" />
+        `;
+      } else if (kind === "knit") {
+        details += `<rect x="35" y="210" width="130" height="16" fill="url(#av-rib)" />`;
+      }
+      return details;
+    }
+
+    function renderGarmentVisual(garment, { colorHex, trimHex, viewAngle = "front", hangerType = "wood", compact = false }) {
+      const fill = colorHex || garment.defaultColor;
+      const trim = trimHex || garment.trim;
+      const shapes = getGarmentPaths(garment.category, viewAngle);
+      const overlays = renderGarmentDetailsSVG(garment.category, viewAngle, trim);
+      const patternOverlay = garment.category === "knit" ? `<rect x="0" y="0" width="200" height="310" fill="url(#av-knit)" />` : "";
+      const heightClass = compact ? "h-48" : "h-56 sm:h-64";
+
+      return `
+        <div class="w-full flex flex-col items-center select-none">
+          ${renderHangerSVG(hangerType)}
+          <div class="relative w-full max-w-[168px] ${heightClass} flex items-center justify-center -mt-2">
+            <svg viewBox="0 0 200 310" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.08)]" aria-label="${garment.name} (${viewAngle})">
+              <g fill="${fill}">
+                ${shapes}
+              </g>
+              <g>
+                ${patternOverlay}
+                <g fill="${fill}" opacity="0">${shapes}</g>
+                <rect x="0" y="0" width="200" height="310" fill="url(#av-volume)" clip-path="none" class="pointer-events-none" opacity="0.55" />
+                <rect x="0" y="0" width="200" height="310" fill="url(#av-drape)" class="pointer-events-none" opacity="0.6" />
+                ${overlays}
+              </g>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. Notifications (Toast non-bloquant)
+    // =========================================================================
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 5. Rendu du Portant Interactif & Spotlight
+    // =========================================================================
+    function renderRail() {
+      const track = document.getElementById("railTrack");
+      track.innerHTML = GARMENTS.map((item, idx) => {
+        const isActive = idx === state.activeIndex;
+        const angleLabelMap = { front: "Face", back: "Dos", side: "Profil" };
+        return `
+          <button
+            type="button"
+            data-rail-index="${idx}"
+            class="group text-left rounded-2xl p-3 transition-all duration-300 border ${
+              isActive
+                ? "bg-surface border-ink shadow-md -translate-y-1 ring-2 ring-ink/10"
+                : "bg-surface/65 border-line/80 hover:bg-surface hover:border-ink/35 opacity-90 hover:opacity-100"
+            }"
+            aria-pressed="${isActive}"
+          >
+            ${renderGarmentVisual(item, {
+              viewAngle: isActive ? state.angle : "side",
+              hangerType: state.hanger,
+              compact: true
+            })}
+            <div class="mt-2 pt-2 border-t border-line/70 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-ink truncate">${item.name}</p>
+                <p class="text-[11px] text-muted">${item.price} €</p>
+              </div>
+              <span class="shrink-0 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                isActive ? "bg-accent text-white" : "bg-paper text-muted"
+              }">
+                ${isActive ? angleLabelMap[state.angle] : "Voir"}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      track.querySelectorAll("[data-rail-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-rail-index"));
+          setActiveGarment(idx, true);
+        });
+      });
+
+      renderSpotlight();
+    }
+
+    function renderSpotlight() {
+      const item = GARMENTS[state.activeIndex];
+      if (!item) return;
+      document.getElementById("spotlightTag").textContent = `${item.categoryLabel} • ${item.price} €`;
+      document.getElementById("spotlightTitle").textContent = item.name;
+      document.getElementById("spotlightDesc").textContent = item.description;
+    }
+
+    function setActiveGarment(index, userInteracted = false) {
+      const total = GARMENTS.length;
+      state.activeIndex = ((index % total) + total) % total;
+      if (userInteracted && state.autoplay) {
+        stopAutoplay();
+      }
+      renderRail();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      state.autoplay = true;
+      updateAutoplayUI();
+      autoplayTimer = setInterval(() => {
+        state.activeIndex = (state.activeIndex + 1) % GARMENTS.length;
+        renderRail();
+      }, 3600);
+    }
+
+    function stopAutoplay() {
+      state.autoplay = false;
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+      updateAutoplayUI();
+    }
+
+    function updateAutoplayUI() {
+      const dot = document.getElementById("autoplayDot");
+      const label = document.getElementById("autoplayLabel");
+      const btn = document.getElementById("toggleAutoplayBtn");
+      btn.setAttribute("aria-pressed", String(state.autoplay));
+      if (state.autoplay) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-600";
+        label.textContent = "Lecture auto : Active";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-stone-400";
+        label.textContent = "Lecture auto : Pause";
+      }
+    }
+
+    // =========================================================================
+    // 6. Rendu du Catalogue Filtrable
+    // =========================================================================
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const filtered = state.category === "all"
+        ? GARMENTS
+        : GARMENTS.filter((g) => g.category === state.category);
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="bg-surface border border-line rounded-3xl p-5 flex flex-col justify-between hover:border-ink/35 transition-colors shadow-2xs">
+          <div>
+            <div class="bg-paper rounded-2xl p-4 mb-4 border border-line/60">
+              ${renderGarmentVisual(item, {
+                viewAngle: "front",
+                hangerType: state.hanger,
+                compact: true
+              })}
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-muted">${item.categoryLabel}</span>
+                <h3 class="font-serif text-xl text-ink mt-0.5">${item.name}</h3>
+              </div>
+              <span class="text-base font-semibold text-ink shrink-0">${item.price} €</span>
+            </div>
+            <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">${item.description}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5" aria-label="Teintes disponibles">
+              ${item.swatches.map((s) => `
+                <span class="w-4 h-4 rounded-full border border-black/15" style="background-color:${s.hex}" title="${s.label}"></span>
+              `).join("")}
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-inspect-id="${item.id}"
+                class="px-3.5 py-2 rounded-full border border-line hover:bg-paper text-xs font-medium text-ink transition-colors"
+              >
+                Détails
+              </button>
+              <button
+                type="button"
+                data-quick-add-id="${item.id}"
+                class="px-3.5 py-2 rounded-full bg-ink hover:bg-accent text-white text-xs font-medium transition-colors"
+              >
+                Ajouter (M)
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-inspect-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetailModal(btn.getAttribute("data-inspect-id")));
+      });
+
+      grid.querySelectorAll("[data-quick-add-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-quick-add-id");
+          const item = GARMENTS.find((g) => g.id === id);
+          if (!item) return;
+          const firstSwatch = item.swatches[0];
+          addToCart({
+            garment: item,
+            colorLabel: firstSwatch.label,
+            colorHex: firstSwatch.hex,
+            size: "M"
+          });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. Modale d'Inspection Détaillée
+    // =========================================================================
+    function openDetailModal(garmentId) {
+      const item = GARMENTS.find((g) => g.id === garmentId);
+      if (!item) return;
+
+      stopAutoplay();
+      state.modalGarmentId = item.id;
+      state.modalAngle = "front";
+      state.modalColorHex = item.swatches[0].hex;
+      state.modalTrimHex = item.swatches[0].trim;
+      state.modalSize = "M";
+
+      document.getElementById("modalCategory").textContent = item.categoryLabel;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalPrice").textContent = `${item.price} €`;
+      document.getElementById("modalTag").textContent = item.tag;
+      document.getElementById("modalDescription").textContent = item.description;
+
+      const detailsList = document.getElementById("modalDetails");
+      detailsList.innerHTML = item.details.map((d) => `
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span>${d}</span>
+        </li>
+      `).join("");
+
+      renderModalOptions(item);
+      updateModalStage(item);
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderModalOptions(item) {
+      const colorsEl = document.getElementById("modalColors");
+      colorsEl.innerHTML = item.swatches.map((sw) => {
+        const active = sw.hex === state.modalColorHex;
+        return `
+          <button
+            type="button"
+            data-swatch-hex="${sw.hex}"
+            data-swatch-trim="${sw.trim}"
+            data-swatch-label="${sw.label}"
+            class="px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-2 transition-colors ${
+              active ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink hover:border-ink/40"
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-white/30" style="background-color:${sw.hex}"></span>
+            <span>${sw.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      colorsEl.querySelectorAll("[data-swatch-hex]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalColorHex = btn.getAttribute("data-swatch-hex");
+          state.modalTrimHex = btn.getAttribute("data-swatch-trim");
+          renderModalOptions(item);
+          updateModalStage(item);
+        });
+      });
+
+      const sizesEl = document.getElementById("modalSizes");
+      sizesEl.innerHTML = SIZES.map((sz) => {
+        const active = sz === state.modalSize;
+        return `
+          <button
+            type="button"
+            data-size-val="${sz}"
+            class="py-2 rounded-xl border text-xs font-semibold transition-colors ${
+              active ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink hover:border-ink/40"
+            }"
+          >
+            ${sz}
+          </button>
+        `;
+      }).join("");
+
+      sizesEl.querySelectorAll("[data-size-val]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalSize = btn.getAttribute("data-size-val");
+          renderModalOptions(item);
+        });
+      });
+    }
+
+    function updateModalStage(item) {
+      document.getElementById("modalGarmentStage").innerHTML = renderGarmentVisual(item, {
+        colorHex: state.modalColorHex,
+        trimHex: state.modalTrimHex,
+        viewAngle: state.modalAngle,
+        hangerType: state.hanger,
+        compact: false
+      });
+
+      document.querySelectorAll(".modal-angle-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-modal-angle") === state.modalAngle;
+        btn.className = `modal-angle-btn px-3 py-1 rounded-full font-medium transition-colors ${
+          active ? "bg-ink text-white" : "text-muted hover:text-ink"
+        }`;
+      });
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.modalGarmentId = null;
+    }
+
+    // =========================================================================
+    // 8. Panier Coulissant (Ajout, Quantité, Suppression, Résumé)
+    // =========================================================================
+    function addToCart({ garment, colorLabel, colorHex, size }) {
+      const key = `${garment.id}__${colorHex}__${size}`;
+      const existing = state.cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          garmentId: garment.id,
+          name: garment.name,
+          price: garment.price,
+          colorLabel,
+          colorHex,
+          size,
+          qty: 1
+        });
+      }
+      renderCart();
+      showToast(`${garment.name} (${size}, ${colorLabel}) ajouté au panier.`);
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = state.cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function removeCartItem(key) {
+      state.cart = state.cart.filter((c) => c.key !== key);
+      renderCart();
+    }
+
+    function formatEuro(amount) {
+      return `${amount.toFixed(2).replace(".", ",")} €`;
+    }
+
+    function renderCart() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= 150 ? 0 : 8;
+      const total = subtotal + shipping;
+
+      document.getElementById("cartCountBadge").textContent = String(totalCount);
+      document.getElementById("cartSubtitle").textContent =
+        totalCount === 0 ? "Aucun article sélectionné" : `${totalCount} article${totalCount > 1 ? "s" : ""} sélectionné${totalCount > 1 ? "s" : ""}`;
+
+      document.getElementById("cartSubtotal").textContent = formatEuro(subtotal);
+      document.getElementById("cartShipping").textContent =
+        subtotal === 0 ? "Offerte dès 150 €" : shipping === 0 ? "Offerte" : formatEuro(shipping);
+      document.getElementById("cartTotal").textContent = formatEuro(total);
+      document.getElementById("checkoutBtn").disabled = state.cart.length === 0;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-2">
+            <p class="font-serif text-xl text-ink">Votre panier est vide</p>
+            <p class="text-xs sm:text-sm text-muted">Explorez le portant ou la collection pour ajouter une pièce.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item) => `
+        <div class="flex items-start justify-between gap-3 bg-paper border border-line rounded-2xl p-3.5">
+          <div class="flex items-start gap-3 min-w-0">
+            <span class="w-4 h-4 mt-1 rounded-full border border-black/15 shrink-0" style="background-color:${item.colorHex}"></span>
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-ink truncate">${item.name}</p>
+              <p class="text-xs text-muted">${item.colorLabel} • Taille ${item.size}</p>
+              <p class="text-xs font-semibold text-ink mt-1">${formatEuro(item.price * item.qty)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-qty-key="${item.key}" data-delta="-1" class="w-7 h-7 rounded-lg border border-line bg-surface hover:bg-line/50 text-xs font-semibold" aria-label="Diminuer la quantité">−</button>
+            <span class="w-6 text-center text-xs font-medium">${item.qty}</span>
+            <button type="button" data-qty-key="${item.key}" data-delta="1" class="w-7 h-7 rounded-lg border border-line bg-surface hover:bg-line/50 text-xs font-semibold" aria-label="Augmenter la quantité">+</button>
+            <button type="button" data-remove-key="${item.key}" class="ml-1 px-2 h-7 rounded-lg text-[11px] text-muted hover:text-red-700 hover:bg-red-50 transition-colors" aria-label="Supprimer l'article">Suppr.</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-qty-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          updateCartQty(btn.getAttribute("data-qty-key"), Number(btn.getAttribute("data-delta")));
+        });
+      });
+
+      container.querySelectorAll("[data-remove-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          removeCartItem(btn.getAttribute("data-remove-key"));
+        });
+      });
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 9. Écouteurs d'Événements & Initialisation
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("toggleAutoplayBtn").addEventListener("click", () => {
+        if (state.autoplay) {
+          stopAutoplay();
+        } else {
+          startAutoplay();
+        }
+      });
+
+      document.querySelectorAll(".hanger-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.hanger = btn.getAttribute("data-hanger");
+          document.querySelectorAll(".hanger-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = `hanger-btn px-3 py-1.5 rounded-full font-medium transition-colors ${
+              active ? "bg-ink text-white" : "text-muted hover:text-ink"
+            }`;
+          });
+          renderRail();
+          renderCatalog();
+        });
+      });
+
+      document.querySelectorAll(".angle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.angle = btn.getAttribute("data-angle");
+          stopAutoplay();
+          document.querySelectorAll(".angle-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = `angle-btn px-3 py-1.5 rounded-full font-medium transition-colors ${
+              active ? "bg-accent text-white" : "text-muted hover:text-ink"
+            }`;
+          });
+          renderRail();
+        });
+      });
+
+      document.getElementById("prevGarmentBtn").addEventListener("click", () => {
+        setActiveGarment(state.activeIndex - 1, true);
+      });
+
+      document.getElementById("nextGarmentBtn").addEventListener("click", () => {
+        setActiveGarment(state.activeIndex + 1, true);
+      });
+
+      document.getElementById("inspectSpotlightBtn").addEventListener("click", () => {
+        const item = GARMENTS[state.activeIndex];
+        if (item) openDetailModal(item.id);
+      });
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.getAttribute("data-category");
+          document.querySelectorAll(".cat-btn").forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-selected", String(active));
+            b.className = `cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+              active ? "bg-ink text-white" : "text-muted hover:text-ink"
+            }`;
+          });
+          renderCatalog();
+        });
+      });
+
+      document.querySelectorAll(".modal-angle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalAngle = btn.getAttribute("data-modal-angle");
+          const item = GARMENTS.find((g) => g.id === state.modalGarmentId);
+          if (item) updateModalStage(item);
+        });
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeDetailModal);
+      document.getElementById("detailModal").addEventListener("click", (e) => {
+        if (e.target.id === "detailModal") closeDetailModal();
+      });
+
+      document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
+        const item = GARMENTS.find((g) => g.id === state.modalGarmentId);
+        if (!item) return;
+        const swatch = item.swatches.find((s) => s.hex === state.modalColorHex) || item.swatches[0];
+        addToCart({
+          garment: item,
+          colorLabel: swatch.label,
+          colorHex: swatch.hex,
+          size: state.modalSize
+        });
+        closeDetailModal();
+        openCartDrawer();
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
+      document.getElementById("cartDrawerBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "cartDrawerBackdrop") closeCartDrawer();
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const shipping = total >= 150 ? 0 : 8;
+        showToast(`Commande préparée (${count} article${count > 1 ? "s" : ""} — ${formatEuro(total + shipping)}). Merci pour votre visite !`);
+        state.cart = [];
+        renderCart();
+        closeCartDrawer();
+      });
+
+      document.getElementById("toastCloseBtn").addEventListener("click", () => {
+        document.getElementById("toastBanner").classList.add("hidden");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeCartDrawer();
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
+      bindEvents();
+      renderRail();
+      renderCatalog();
+      renderCart();
+      startAutoplay();
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (() => {
+      document.querySelector('#intro b').innerHTML = [...'Atelier Velaux']
+        .map((c, i) => `<span style="animation-delay:${0.8 + i * 0.06}s">${c}</span>`).join('');
+      ['#f0b429', '#c8452d', '#e9e4da', '#4f7a5c', '#8ea6ff'].forEach((c, k) => {
+        const b = document.createElement('button');
+        b.style.background = c;
+        b.setAttribute('aria-label', 'Teinte ' + (k + 1));
+        if (!k) b.className = 'on';
+        b.onclick = () => {
+          const h = document.getElementById('hero');
+          h.style.setProperty('--dye', c);
+          document.querySelectorAll('#dyes button').forEach(o => o.className = o === b ? 'on' : '');
+        };
+        document.getElementById('dyes').append(b);
+      });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const $ = id => document.getElementById(id);
+
+      /* ---------- texte ---------- */
+      let n = 0;
+      function split(el, letters) {
+        [...el.childNodes].forEach(node => {
+          if (node.nodeType === 1) { if (node.tagName !== 'BR') split(node, letters); return; }
+          const f = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(word => {
+            if (!word.trim()) { f.append(word); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            if (letters) [...word].forEach(c => { const l = document.createElement('span'); l.className = 'l'; l.textContent = c; l.style.setProperty('--i', n++); w.append(l); });
+            else { w.textContent = word; w.style.setProperty('--i', n++); }
+            f.append(w);
+          });
+          node.replaceWith(f);
+        });
+      }
+      const h1 = document.querySelector('#hero h1');
+      h1.setAttribute('aria-label', 'La matière prend vie.');
+      h1.innerHTML = '<span>La matière</span><br><span class="dyed">prend vie.</span>';
+      split(h1, true);
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: .4 });
+      document.querySelectorAll('#orbit h2, #portant-interactif h2:not([id]), #catalogue h2, #savoir-faire h3, #infos h2').forEach(h => {
+        n = 0; h.classList.add('reveal'); split(h); io.observe(h);
+      });
+
+      /* ---------- vêtements : silhouettes, plis et couleur (optimisés 200x310) ---------- */
+      const BODY = 'M80,34 C90,46 110,46 120,34 C133,38 147,42 156,50';
+      const short = h => new Path2D(`${BODY} C168,64 176,94 179,118 C171,125 161,126 153,123 C151,112 149,103 146,97 C143,135 147,190 150,${h} C120,${h + 8} 80,${h + 6} 50,${h} C53,190 57,135 54,97 C51,103 49,112 47,123 C39,126 29,125 21,118 C24,94 32,64 44,50 C54,42 67,38 80,34 Z`);
+      const long = (h, f = 0) => new Path2D(`${BODY} C170,66 172,130 ${177},214 C172,220 164,221 158,218 C154,180 150,130 146,98 C143,135 ${147 + f},190 ${150 + f * 1.5},${h} C120,${h + 7} 80,${h + 5} ${50 - f * 1.5},${h} C${53 - f},190 57,135 54,98 C50,130 46,180 42,218 C36,221 28,220 23,214 C28,130 30,66 44,50 C54,42 67,38 80,34 Z`);
+      const SHAPE = { tee: short(228), knit: long(222), hoodie: long(226), shirt: long(236), jacket: long(230, 3), coat: long(288, 12) };
+      const HOOD = new Path2D('M74,44 C62,22 76,10 100,10 C124,10 138,22 126,44 C110,36 90,36 74,44 Z');
+      // Résolution interne réduite pour un chargement quasi instantané
+      const W = 200, H = 310, S = 1;
+      const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+      const fields = {};
+      function field(kind, seed) {
+        const key = kind + seed; if (fields[key]) return fields[key];
+        let r = seed * 977 + kind.length * 131 + 7;
+        const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+        const c = canvas(W, H), x = c.getContext('2d'); x.scale(S, S);
+        if (kind === 'hoodie') x.fill(HOOD); x.fill(SHAPE[kind]);
+        const a = x.getImageData(0, 0, W, H).data, d = new Float32Array(W * H), h = new Float32Array(W * H);
+        for (let i = 0; i < d.length; i++) d[i] = a[i * 4 + 3] > 100 ? 99 : 0;
+        const at = (X, Y) => X < 0 || Y < 0 || X >= W || Y >= H ? 0 : d[Y * W + X];
+        for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) if (d[Y * W + X]) d[Y * W + X] = Math.min(d[Y * W + X], at(X - 1, Y) + 1, at(X, Y - 1) + 1);
+        for (let Y = H - 1; Y >= 0; Y--) for (let X = W - 1; X >= 0; X--) if (d[Y * W + X]) d[Y * W + X] = Math.min(d[Y * W + X], at(X + 1, Y) + 1, at(X, Y + 1) + 1);
+
+        /* plis : tombés depuis les épaules, aisselles, bas, creux des manches */
+        const f = [], add = (x1, y1, x2, y2, w, amp) => f.push([x1, y1, x2, y2, w, amp, rnd() * 6]);
+        for (let i = 0; i < 7; i++) { const X = 62 + rnd() * 76; add(X, 55 + rnd() * 70, X + (X - 100) * .3 + (rnd() - .5) * 22, 170 + rnd() * 70, 4 + rnd() * 6, (rnd() - .4) * 5); }
+        [-1, 1].forEach(s => {
+          const m = v => 100 + s * v;
+          add(m(45), 98, m(8), 150 + rnd() * 40, 4, 3);
+          add(m(44), 110, m(14), 128 + rnd() * 20, 3, -2.2);
+          add(m(46), 97, m(43), 52, 2.6, -4);
+          add(m(60), 44, m(30), 120, 7, 2.2);
+        });
+        for (let i = 0; i < 5; i++) { const X = 55 + rnd() * 90, Y = 150 + rnd() * 70; add(X, Y, X + (rnd() - .5) * 55, Y + (rnd() - .3) * 16, 2.5 + rnd() * 2, (rnd() - .5) * 2.6); }
+        for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
+          const i = Y * W + X; if (!d[i]) continue; const px = X / S, py = Y / S; let v = 0;
+          for (const [x1, y1, x2, y2, w, amp, ph] of f) {
+            const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
+            const ex = px - x1 - dx * t + Math.sin(py * .07 + ph) * 2.5, ey = py - y1 - dy * t, q = (ex * ex + ey * ey) / (w * w);
+            if (q < 6) v += amp * Math.exp(-q) * Math.sin(Math.PI * (.12 + .76 * t));
+          }
+          const t = Math.min(1, d[i] / (30 * S)); h[i] = v + 5 * t * (2 - t);
+        }
+        const shade = new Float32Array(W * H);
+        for (let Y = 1; Y < H - 1; Y++) for (let X = 1; X < W - 1; X++) {
+          const i = Y * W + X, gx = (h[i + 1] - h[i - 1]) * S * .34, gy = (h[i + W] - h[i - W]) * S * .34;
+          const l = (gx * .45 + gy * .55 + .7) / Math.sqrt(gx * gx + gy * gy + 1);
+          shade[i] = .54 + .59 * Math.max(0, l) + (rnd() - .5) * .028;
+        }
+        const look = (u, v) => { const i = Math.round((1 - v) * (H - 1)) * W + Math.round(u * (W - 1)); return [h[i], d[i]]; };
+        return fields[key] = { mask: c, shade, look };
+      }
+
+      function paint(kind, sw, seed, back, print) {
+        const F = field(kind, seed), c = canvas(W, H), x = c.getContext('2d');
+        x.drawImage(F.mask, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = sw.hex; x.fillRect(0, 0, W, H);
+        x.globalCompositeOperation = 'source-atop'; x.scale(S, S);
+        if (print === 'stripes') { x.fillStyle = 'rgba(30,36,70,.85)'; for (let Y = 56; Y < 300; Y += 13) x.fillRect(0, Y, 200, 5); }
+        if (print === 'logo' && !back) { x.fillStyle = 'rgba(255,255,255,.92)'; x.textAlign = 'center'; x.font = '800 17px "Bricolage Grotesque",sans-serif'; x.fillText('VELAUX', 100, 95); x.font = '600 6px sans-serif'; x.fillText('ATELIER · PROVENCE', 100, 106); }
+        if (print === 'sun' && !back) { x.fillStyle = '#f0b429'; x.beginPath(); x.arc(100, 92, 19, Math.PI, 0); x.fill(); for (let k = 0; k < 3; k++) x.fillRect(78 + k * 3, 96 + k * 5, 44 - k * 6, 2.5); }
+        if ((kind === 'shirt' || kind === 'jacket' || kind === 'coat') && !back) {
+          x.fillStyle = 'rgba(0,0,0,.14)'; x.fillRect(99, 50, 2, 250);
+          x.fillStyle = sw.trim; for (let Y = 68; Y < (kind === 'coat' ? 190 : 210); Y += 29) { x.beginPath(); x.arc(104, Y, 2.4, 0, 7); x.fill(); }
+        }
+        x.setTransform(1, 0, 0, 1, 0, 0);
+        const im = x.getImageData(0, 0, W, H), p = im.data;
+        for (let i = 0; i < F.shade.length; i++) {
+          if (!p[i * 4 + 3]) continue; const s = F.shade[i], add = (s - 1) * 46;
+          for (let k = 0; k < 3; k++) p[i * 4 + k] = p[i * 4 + k] * Math.min(s, 1.08) + add * (add > 0 ? 1 : .25);
+        }
+        x.putImageData(im, 0, 0);
+        x.globalCompositeOperation = 'source-atop'; x.scale(S, S);
+        if (kind === 'hoodie' && !back) { x.lineCap = 'round'; x.strokeStyle = '#e9e6e0'; x.lineWidth = 2; [[92, 88], [108, 112]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, 46); x.quadraticCurveTo(a - 4, 75, b - 8, 108); x.stroke(); }); }
+        if (!back) { x.fillStyle = 'rgba(0,0,0,.42)'; x.beginPath(); x.moveTo(80, 34); x.bezierCurveTo(90, 46, 110, 46, 120, 34); x.bezierCurveTo(108, 30, 92, 30, 80, 34); x.fill(); x.strokeStyle = '#a9764a'; x.lineWidth = 3.2; x.beginPath(); x.moveTo(88, 39.5); x.quadraticCurveTo(100, 33.5, 112, 39.5); x.stroke(); }
+        x.strokeStyle = sw.trim; x.lineWidth = 5.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(80, 35); x.bezierCurveTo(90, 48, 110, 48, 120, 35); x.stroke();
+        return c;
+      }
+
+      /* les fiches et le catalogue utilisent les mêmes vêtements */
+      const cache = {};
+      window.renderGarmentVisual = (g, { colorHex, viewAngle = 'front', hangerType = 'wood', compact = false }) => {
+        const sw = g.swatches.find(s => s.hex === colorHex) || g.swatches[0], back = viewAngle === 'back', key = g.id + sw.hex + back;
+        cache[key] = cache[key] || paint(g.category, sw, 1, back, sw.print).toDataURL();
+        const hang = hangerType === 'none' ? '' : `<path d="M100,34 V14 q0,-9 8,-5" fill="none" stroke="#8b91a0" stroke-width="2.5"/><path d="M48,56 Q100,22 152,56" fill="none" stroke="${hangerType === 'wood' ? '#a9764a' : '#27272a'}" stroke-width="7" stroke-linecap="round"/>`;
+        return `<div class="w-full flex justify-center"><svg viewBox="0 0 200 310" style="height:${compact ? 13 : 17}rem;max-width:100%;${viewAngle === 'side' ? 'transform:scaleX(.72)' : ''}" aria-label="${g.name}">${hang}<image href="${cache[key]}" width="200" height="310"/></svg></div>`;
+      };
+
+      /* ---------- portant 3D avec tissu simulé ---------- */
+      if (!window.THREE) { $('orbit').style.display = 'none'; return; }
+      const tee = GARMENTS[0];
+      [['Blanc Lait', '#efece6'], ['Noir', '#1d1d20', 'logo'], ['Bleu Ciel', '#9cc3ee'], ['Lilas', '#c4a7e0', 'sun'], ['Vert Sapin', '#24573d'], ['Brique', '#b4472f', 'logo'], ['Ocre', '#e0a030'], ['Marinière', '#eee9dd', 'stripes'], ['Rose Poudré', '#e7b3b5']]
+        .forEach(([label, hex, print]) => tee.swatches.push({ label, hex, print, trim: '#' + new THREE.Color(hex).multiplyScalar(.82).getHexString() }));
+      const pick_ = (c, k) => ({ g: GARMENTS.find(g => g.category === c), sw: GARMENTS.find(g => g.category === c).swatches[k] });
+      const items = [['tee', 3], ['tee', 0], ['tee', 4], ['tee', 5], ['knit', 0], ['tee', 6], ['hoodie', 0], ['tee', 7], ['tee', 8], ['shirt', 0], ['tee', 9], ['jacket', 0], ['tee', 10], ['knit', 1], ['tee', 11], ['hoodie', 2], ['tee', 2], ['shirt', 1], ['tee', 1], ['coat', 1]].map(a => pick_(...a));
+
+      const cv = $('stage'); let R;
+      try { R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { cv.hidden = true; }
+      const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+      scene.add(new THREE.HemisphereLight('#ffffff', '#a6abbd', .82));
+      const sun = new THREE.DirectionalLight('#fff', .4); sun.position.set(-3, 2, 5); scene.add(sun);
+      const chrome = new THREE.MeshStandardMaterial({ color: '#c9ced9', metalness: .6, roughness: .28 }), wood = new THREE.MeshStandardMaterial({ color: '#b98455', roughness: .5 });
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, 40, 20), chrome); bar.rotation.z = Math.PI / 2; bar.position.y = .24; scene.add(bar);
+      const tube = (pts, r, m) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 32, r, 10), m);
+      const texture = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 16; return t; };
+      const NX = 19, NY = 29, N = NX * NY;
+      const links = [];
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const a = j * NX + i;
+        [[1, 0], [0, 1], [1, 1], [-1, 1], [2, 0], [0, 2]].forEach(([dx, dy]) => {
+          if (i + dx >= 0 && i + dx < NX && j + dy < NY) links.push(a, a + dx + dy * NX, Math.abs(dx) + Math.abs(dy) > 1 && (dx === 2 || dy === 2) ? .18 : .55);
+        });
+      }
+
+      const nodes = items.map((it, i) => {
+        const kind = it.g.category, seed = 1 + i % 4, F = field(kind, seed), group = new THREE.Group();
+        const rest = new Float32Array(N * 3), puff = new Float32Array(N), pull = new Float32Array(N), len = [];
+        const meshes = [false].map(back => {
+          const tex = paint(kind, it.sw, seed, back, it.sw.print);
+          const geo = new THREE.PlaneGeometry(2, 3.1, NX - 1, NY - 1); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e3);
+          const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texture(tex), alphaTest: .5, alphaToCoverage: true, roughness: .95, side: THREE.DoubleSide }));
+          m.userData = { i, look: F.look }; m.frustumCulled = false; scene.add(m); return m;
+        });
+        const uv = meshes[0].geometry.attributes.uv;
+        for (let k = 0; k < N; k++) {
+          const u = uv.getX(k), v = uv.getY(k), [h, d] = F.look(u, v), Y = (1 - v) * 310;
+          rest.set([(u - .5) * 2, (v - .5) * 3.1 - 1.55, Math.sin(u * 13 + seed * 2) * .035 * (1 - v)], k * 3);
+          puff[k] = .05 * Math.sqrt(Math.min(1, d / (34 * S)));
+          pull[k] = Y < 58 && Math.abs(u - .5) < .27 ? 1 : .012 + .2 * Math.pow(Math.max(0, 1 - (Y - 40) / 170), 3);
+        }
+        for (let l = 0; l < links.length; l += 3) { const a = links[l] * 3, b = links[l + 1] * 3; len.push(Math.hypot(rest[a] - rest[b], rest[a + 1] - rest[b + 1], rest[a + 2] - rest[b + 2])); }
+        group.add(tube([[-.46, -.54, 0], [-.24, -.44, 0], [0, -.38, 0], [.24, -.44, 0], [.46, -.54, 0]], .02, wood));
+        group.add(tube([[0, -.42, .06], [0, -.1, .04], [0, .12, 0], [.02, .26, 0], [.08, .3, 0], [.12, .23, 0]], .014, chrome));
+        const t = canvas(128, 72), x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 128, 72); x.fillStyle = '#0f1733'; x.font = '700 34px sans-serif'; x.textAlign = 'center'; x.fillText(it.g.price + ' €', 64, 48);
+        const tag = new THREE.Mesh(new THREE.PlaneGeometry(.3, .17), new THREE.MeshBasicMaterial({ map: texture(t) })); tag.position.set(.17, -.04, .06); group.add(tag);
+        scene.add(group);
+        return { group, meshes, tag, rest, puff, pull, len, pos: null, old: null, swing: 0, vel: 0 };
+      });
+
+      const V = new THREE.Vector3(); let time = 0, wind = null;
+      function simulate(o, i, snap) {
+        o.group.updateMatrixWorld(); const e = o.group.matrixWorld, { rest, pull } = o;
+        const target = o.target || (o.target = new Float32Array(N * 3));
+        for (let k = 0; k < N; k++) { V.fromArray(rest, k * 3).applyMatrix4(e); V.toArray(target, k * 3); }
+        if (!o.pos || snap) { o.pos = target.slice(); o.old = target.slice(); o.dirty = true; return; }
+        const p = o.pos, q = o.old, breeze = 0;
+        for (let k = 0; k < N; k++) {
+          const a = k * 3, pk = pull[k];
+          for (let c = 0; c < 3; c++) {
+            const v = (p[a + c] - q[a + c]) * .93; q[a + c] = p[a + c];
+            p[a + c] += v + (c === 1 ? -.0006 : c === 2 ? breeze * (1 - pk) : 0);
+            p[a + c] += (target[a + c] - p[a + c]) * pk;
+          }
+          if (wind && pk < 1) { const dx = p[a] - wind.x, dy = p[a + 1] - wind.y, dd = dx * dx + dy * dy; if (dd < .16) { const f = (1 - dd / .16) * .16; p[a] += wind.vx * f; p[a + 2] -= Math.min(.05, Math.hypot(wind.vx, wind.vy)) * f * 2; } }
+        }
+        for (let n = 0; n < 1; n++) for (let l = 0, m = 0; l < links.length; l += 3, m++) {
+          const a = links[l] * 3, b = links[l + 1] * 3, dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
+          const s = (d - o.len[m]) / d * .5 * links[l + 2], wa = pull[links[l]] < 1 ? 1 : 0, wb = pull[links[l + 1]] < 1 ? 1 : 0;
+          p[a] += dx * s * wa; p[a + 1] += dy * s * wa; p[a + 2] += dz * s * wa; p[b] -= dx * s * wb; p[b + 1] -= dy * s * wb; p[b + 2] -= dz * s * wb;
+        }
+      }
+      function skin(o) {
+        if (!o.dirty) return; o.dirty = false;
+        const e = o.group.matrixWorld.elements, p = o.pos;
+        o.meshes.forEach((m, side) => {
+          const g = m.geometry, out = g.attributes.position.array, s = side ? -1 : 1;
+          for (let k = 0; k < N; k++) { const t = s * o.puff[k]; out[k * 3] = p[k * 3] + e[8] * t; out[k * 3 + 1] = p[k * 3 + 1] + e[9] * t; out[k * 3 + 2] = p[k * 3 + 2] + e[10] * t; }
+          g.attributes.position.needsUpdate = true; g.computeVertexNormals();
+        });
+      }
+
+      const orbit = $('orbit'), last = items.length - 1;
+      orbit.style.height = '440vh';
+      let sel = -1, hover = -1, seen = false;
+      const span = () => orbit.offsetHeight - innerHeight;
+      const progress = () => Math.min(1, Math.max(0, (64 - orbit.getBoundingClientRect().top) / span()));
+      const goto = (i, behavior = 'smooth') => scrollTo({ top: orbit.offsetTop - 64 + span() * Math.min(last, Math.max(0, i)) / last, behavior });
+      function select(i) {
+        if (i === sel) return;
+        const step = sel < 0 ? 0 : Math.sign(i - sel); sel = i;
+        nodes.forEach((o, k) => o.vel += step * .03 / (1 + Math.abs(k - i) * .35));
+        const { g, sw } = items[i], name = $('capName');
+        name.textContent = `${g.name}, ${sw.label.toLowerCase()}`; n = 0; split(name, true);
+        name.style.color = `color-mix(in srgb, ${sw.hex} 55%, #0f1733)`;
+        $('capDesc').textContent = g.description;
+      }
+      function open() { const { g, sw } = items[sel]; openDetailModal(g.id); state.modalColorHex = sw.hex; state.modalTrimHex = sw.trim; renderModalOptions(g); updateModalStage(g); }
+      const onScroll = () => select(Math.round(progress() * last));
+      addEventListener('scroll', onScroll, { passive: true });
+      $('rOpen').onclick = open; $('rPrev').onclick = () => goto(sel - 1); $('rNext').onclick = () => goto(sel + 1);
+      cv.tabIndex = 0;
+      cv.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); goto(sel + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goto(sel - 1); } if (e.key === 'Enter') open(); };
+      const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+      function aim(e) { const r = cv.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(pt, cam); }
+      function pick(e) {
+        aim(e);
+        const hit = ray.intersectObjects(nodes.flatMap(o => o.meshes)).find(h => h.object.userData.look(h.uv.x, h.uv.y)[1] > 0);
+        return hit ? hit.object.userData.i : -1;
+      }
+      let down = null, prev = null, picked = 0;
+      cv.onpointerdown = e => { down = { x: e.clientX, i: sel, moved: false }; cv.setPointerCapture(e.pointerId); };
+      cv.onpointermove = e => {
+        aim(e); const at = ray.ray.intersectPlane(plane, new THREE.Vector3());
+        if (at && prev && !calm) wind = { x: at.x, y: at.y, vx: at.x - prev.x, vy: at.y - prev.y }; prev = at;
+        if (down) { const dx = e.clientX - down.x; if (Math.abs(dx) > 6) { down.moved = true; cv.classList.add('drag'); goto(down.i - Math.round(dx / 45), 'instant'); } }
+        else if (e.pointerType === 'mouse' && performance.now() - picked > 80) { picked = performance.now(); hover = pick(e); cv.style.cursor = hover < 0 ? 'grab' : 'pointer'; }
+      };
+      cv.onpointerup = e => { if (down && !down.moved) { const i = pick(e); if (i === sel) open(); else if (i >= 0) goto(i); } down = null; cv.classList.remove('drag'); };
+      cv.onpointercancel = () => { down = null; cv.classList.remove('drag'); };
+      cv.onpointerleave = () => { hover = -1; prev = wind = null; };
+
+      let camX = 0, dist = 10;
+      const TAN = Math.tan(15 * Math.PI / 180), SP = .56, GAP = .8;
+      function size() {
+        const w = cv.clientWidth, h = cv.clientHeight; if (!R || !w) return;
+        R.setPixelRatio(Math.min(devicePixelRatio, 1.5)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+        dist = Math.max(3.75 / (2 * TAN), Math.min(8.6, w < 700 ? 3.1 : 8.6) / (2 * TAN * cam.aspect));
+      }
+      function step(snap) {
+        const k = snap || calm ? 1 : .1, mid = last * SP / 2, fits = TAN * dist * cam.aspect * 2 > last * SP + GAP * 2 + 1.2;
+        time += 1 / 60; camX += ((fits ? 0 : sel * SP - mid) - camX) * k;
+        cam.position.set(camX, -1.3, dist); cam.lookAt(camX, -1.3, 0);
+        nodes.forEach((o, i) => {
+          const g = o.group, on = i === sel, x = i * SP - mid + (i < sel ? -GAP : i > sel ? GAP : 0);
+          g.position.x += (x - g.position.x) * k;
+          g.position.z += ((on ? .7 : i === hover ? .2 : 0) - g.position.z) * k;
+          g.rotation.y += ((on ? 0 : (i === hover ? .75 : 1.05) - Math.atan((x - camX) / dist)) - g.rotation.y) * k;
+          o.vel += -o.swing * .018 - o.vel * .05; o.swing += o.vel; g.rotation.z = calm ? 0 : o.swing; o.tag.rotation.y = -g.rotation.y;
+          const state_ = g.position.x + g.position.z * 3 + g.rotation.y * 5 + g.rotation.z * 7, move = Math.abs(state_ - o.last); o.last = state_;
+          o.awake = move > .0004 || (wind && Math.hypot(wind.vx, wind.vy) > .004 && Math.abs(wind.x - g.position.x) < 1.2) ? 45 : (o.awake || 0) - 1;
+          const visible = Math.abs(g.position.x - camX) < TAN * dist * cam.aspect + 1.2;
+          if (snap || (visible && o.awake > 0)) { simulate(o, i, snap || calm); o.dirty = true; }
+          else if (!visible) o.pos = null;
+        });
+        if (wind) { wind.vx *= .8; wind.vy *= .8; }
+      }
+      let shot = '';
+      const draw = (force) => {
+        const now = nodes.map(o => o.dirty ? 1 : 0).join('') + camX.toFixed(3);
+        if (!force && now === shot && !now.includes('1')) return;
+        shot = now; nodes.forEach(skin); R.render(scene, cam);
+      };
+      function start() {
+        size(); onScroll(); if (!R) return;
+        step(true); draw(true);
+        let lw = cv.clientWidth, lh = cv.clientHeight;
+        addEventListener('resize', () => {
+          const w = cv.clientWidth, h = cv.clientHeight;
+          if (w === lw && Math.abs(h - lh) < 90) return;
+          lw = w; lh = h; size(); step(true); draw(true);
+        });
+        new IntersectionObserver(e => seen = e[0].isIntersecting).observe(cv);
+        let before = 0;
+        (function loop(ms = 0) {
+          if (seen && ms - before > 15) { before = ms; step(); draw(); }
+          requestAnimationFrame(loop);
+        })();
+      }
+      if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
+    })();
+  </script>
+
+  <script>
+    /* accueil : vêtements en ronde 3D, et vêtements dans l'intro */
+    (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const box = document.getElementById('carou'), ring = box.firstElementChild, tee = GARMENTS[0];
+      const list = [[tee, 3], [GARMENTS[1], 0], [tee, 6], [GARMENTS[2], 0], [tee, 9], [GARMENTS[3], 0], [tee, 11], [GARMENTS[4], 0]];
+      const html = ([g, k]) => renderGarmentVisual(g, { colorHex: g.swatches[Math.min(k, g.swatches.length - 1)].hex });
+      ring.innerHTML = list.map(a => `<figure>${html(a)}</figure>`).join('');
+      document.getElementById('fil').innerHTML = list.slice(0, 5).map((a, k) => {
+        const d = document.createElement('div');
+        d.innerHTML = html(a);
+        const v = d.querySelector('svg');
+        v.style.setProperty('--k', k);
+        return v.outerHTML;
+      }).join('');
+      let r = 0, a = 0, speed = .18, down = null, seen = true;
+      function size() {
+        const w = Math.min(box.clientWidth * .3, box.clientHeight * .42, 230);
+        r = Math.max(w * 1.35, Math.min(box.clientWidth * .36, w * 1.8));
+        box.style.setProperty('--cw', w + 'px');
+        place();
+      }
+      function place() {
+        ring.style.transform = `translateZ(${-r}px)`;
+        [...ring.children].forEach((f, k) => {
+          const t = (a + k * 45) * Math.PI / 180;
+          f.style.transform = `translate3d(${Math.sin(t) * r}px,${Math.sin(t * 2) * 6}px,${Math.cos(t) * r}px) rotateY(${Math.sin(t) * 35}deg)`;
+          f.style.opacity = .35 + .65 * (Math.cos(t) + 1) / 2;
+          f.style.zIndex = Math.round(Math.cos(t) * 100) + 100;
+        });
+      }
+      box.onpointerdown = e => { down = e.clientX; box.setPointerCapture(e.pointerId); };
+      box.onpointermove = e => { if (down !== null) { speed = (e.clientX - down) * .35; down = e.clientX; a += speed; place(); } };
+      box.onpointerup = box.onpointercancel = () => down = null;
+      addEventListener('resize', size); size();
+      new IntersectionObserver(e => seen = e[0].isIntersecting).observe(box);
+      if (!calm) (function loop() {
+        if (seen && down === null) { speed += (.18 - speed) * .04; a += speed; place(); }
+        requestAnimationFrame(loop);
+      })();
+    })();
+  </script>
+</body>
+</html>
